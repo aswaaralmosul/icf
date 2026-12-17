@@ -1,0 +1,2619 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>ICF – خلّي بيتك كله سرداب | أسوار الموصل</title>
+<meta name="description" content="البناء بنظام ICF بالموصل: جدران وسطح من فلين وكونكريت مسلّح وفلين. احسب الحر اللي يدخل بيتك وكم أمبير توفّر. شركة أسوار الموصل – 0775 222 2552">
+<meta name="theme-color" content="#183a76">
+<!-- link previews (WhatsApp, Facebook). When the domain is live: make og:image an absolute https:// address and add og:url and <link rel="canonical"> -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:site_name" content="شركة أسوار الموصل">
+<meta property="og:title" content="خلي بيتك كله سرداب – البناء بنظام ICF من أسوار الموصل">
+<meta property="og:description" content="نبني بيتك بجدران من فلين وكونكريت مسلّح وفلين، وسطح معزول بالفلين. احسب كم أمبير توفّر من المولدة.">
+<meta property="og:image" content="assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="خلي بيتك كله سرداب: قطعة ICF بقوس، وبرّا ٤٦ درجة">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "شركة أسوار الموصل",
+  "description": "شركة للهندسة والبناء والمقاولات العامة بالموصل، تبني بنظام ICF: جدران من فلين وكونكريت مسلّح وفلين.",
+  "foundingDate": "2005",
+  "telephone": "+9647752222552",
+  "contactPoint": [{ "@type": "ContactPoint", "telephone": "+9647852222552", "contactType": "customer service", "availableLanguage": "ar" }],
+  "address": { "@type": "PostalAddress", "streetAddress": "دورة طاهر زيناوة – سايدين محطة أرض النور", "addressLocality": "الموصل", "addressRegion": "نينوى", "addressCountry": "IQ" },
+  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "10:00", "closes": "18:00" }],
+  "image": "assets/share.jpg",
+  "logo": "assets/logo.webp",
+  "sameAs": ["https://www.instagram.com/aswaar_al_mosul/", "https://www.facebook.com/aswaar.mosul", "https://www.instagram.com/icf_blocks_iraq/", "https://www.facebook.com/ICF.IRAQ/"]
+}
+</script>
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="vendor/fonts.css">
+<!-- the 3D block loads after the page (see the boot script at the end); these only say where three.js lives -->
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+<style>
+  /* the ICF logo's own face: the word ICF in a stencil (his pick 2026-12-16), nothing else on the page uses it */
+  @font-face{font-family:'ICF Stencil';font-weight:900;font-display:swap;src:url(assets/fonts/icf-stencil-900.woff2) format('woff2')}
+  :root{
+    /* the street at noon: only where heat really is */
+    --glare:#fff6df; --sun:#ffc65a; --heat:#ff8a2e; --fire:#e8480f; --ember:#a72c07; --char:#3d1203;
+    /* Mosul marble, light to dark, and the serdab slate below it */
+    --m0:#eef1f3; --m1:#d9dfe3; --m2:#bcc6cd; --m3:#97a5af; --m4:#6c7b87;
+    --s1:#3e4d59; --s2:#2355ab; --s3:#1d468d; --s4:#183a76;
+    --ink:#13295a; --ink2:#3c4f72; --pale:#dde4e8; --pale2:#c9d2d9;
+    --cool:#1d6b80; --cool-pale:#a6dceb;
+    --kufi:'Reem Kufi','Readex Pro',Tahoma,sans-serif;
+    --num:'Readex Pro','Reem Kufi',Tahoma,sans-serif;   /* Reem Kufi's ٥ misreads at display size, so numerals use the reading face */
+    --body:'Readex Pro','Reem Kufi',Tahoma,sans-serif;  /* Readex Pro has no گ چ پ ژ ک: those few letters come from Reem Kufi, already loaded, never a system face */
+    --course:18px;
+    /* motion: nothing overshoots (every control point stays inside 0..1); JS reads these same values */
+    --ease-settle:cubic-bezier(.2,.8,.2,1);   /* lowered into place, handed over */
+    --ease-rake:cubic-bezier(.25,.8,.25,1);   /* light raking across carved stone */
+    --ease-fill:cubic-bezier(.2,.75,.2,1);    /* the six heat bars */
+    --ease-sink:cubic-bezier(.4,0,1,1);       /* anything leaving */
+    --ease-heat:linear;                       /* conduction, dwell clocks, anything tied to scroll */
+    --dur-tick:160ms; --dur-ui:200ms; --dur-ui-out:120ms; --dur-slide:320ms; --dur-sink:220ms;
+    --dur-hand:600ms; --dur-pass:900ms; --dur-fill:1600ms;
+    --rake-a:.55; --rake-d:1600ms;
+    --veins-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%3Cfilter id='v' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0024 .0068' numOctaves='6' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 0 0 0 0 0 0 0 .2 0 0 0 .12 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .45 0 0 0 0 .78 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E");
+    --veins-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%3Cfilter id='v' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0022 .0064' numOctaves='6' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 0 0 0 0 0 0 0 .08 0 0 0 .05 0 0 0 0 0 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .9 0 0 0 0 .93 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scrollbar-color:var(--m4) var(--s4);-webkit-text-size-adjust:100%;scroll-padding-top:76px}  /* jumps and focus land clear of the 68px lintel */
+  body{margin:0;font-family:var(--body);font-size:18px;line-height:1.85;color:var(--ink);background:var(--s4);-webkit-font-smoothing:antialiased;caret-color:var(--fire)}
+  ::selection{background:var(--s3);color:var(--m0)}
+  img,video,canvas,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.35em}
+  ul,ol{margin:0;padding:0;list-style:none}
+  h1,h2,h3{font-family:var(--kufi);font-weight:700;margin:0;text-wrap:balance;word-spacing:.16em}
+  p{margin:0}
+  .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .n{font-family:var(--num)}
+  .en{letter-spacing:.02em}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  :focus-visible{outline:3px solid var(--focus,var(--s4));outline-offset:3px;border-radius:4px}
+
+  /* carved lettering: light catches the lower lip, shade sits in the upper edge */
+  .carve{color:#173f86}
+  .dark .carve,.carve-pale{color:var(--m0)}
+
+  /* buttons: cut stone tablets */
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:8px;border:0;font:600 17px/1.3 var(--body);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease-settle),box-shadow .25s}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-slate{background:var(--s4);color:var(--m0);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px -12px rgba(4,14,40,.9)}
+  .btn-slate:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 28px -12px rgba(4,14,40,.9)}
+  .btn-marble{background:var(--m0);color:var(--s4);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 10px 24px -12px rgba(0,0,0,.9)}
+  .btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+  .more{font-weight:600;text-decoration:underline}
+
+  /* ===== header: the lintel ===== */
+  .top{position:sticky;top:0;z-index:50;background:var(--s4);color:var(--pale);box-shadow:0 1px 0 rgba(255,255,255,.06);--focus:var(--m0)}
+  .top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+  .mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .mark .lm{display:flex;align-items:center;gap:8px;flex:none}
+  .mark .lm svg{display:block;width:41px;height:40px}
+  .mark .icf{font:900 33px/1 'ICF Stencil',var(--kufi);letter-spacing:.04em;color:var(--m0)}
+  .mark b{display:block;font:600 15px/1.35 var(--body);color:var(--m0)}
+  .mark small{display:block;font-size:12.5px;color:var(--pale2);line-height:1.4}
+  .mark small.by{direction:ltr;unicode-bidi:isolate;text-align:right;font-size:11px;font-weight:600;letter-spacing:.12em;margin-top:2px}
+  .nav{display:flex;gap:2px;margin-inline-start:auto}
+  .nav a{padding:8px 12px;border-radius:6px;font-weight:500;font-size:15px;text-decoration:none;color:var(--pale2)}
+  .nav a:hover{color:var(--m0);background:rgba(255,255,255,.06)}
+  .top .call{min-height:44px;padding:8px 16px;font-size:15px}
+  .reading{display:none;font:700 18px/1.3 var(--body);color:var(--m0);margin-inline-start:auto;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;min-width:2.4em;padding-block:4px;text-align:center;overflow:hidden}
+  .reading .t,.rail .now .t{display:inline-block}
+  /* the descent on narrow screens: a 3px strip of mercury along the lintel's lower edge, coloured by the reading at its tip */
+  .top::after{content:"";position:absolute;inset:auto 0 0;height:3px;pointer-events:none;display:none;background:linear-gradient(to left,var(--merc,var(--fire),var(--heat) 40%,var(--m3) 60%,var(--cool)));clip-path:inset(0 0 0 calc((1 - var(--p,0)) * 100%))}
+  .menu-btn{display:none;width:46px;height:46px;border-radius:8px;border:1.5px solid rgba(255,255,255,.18);background:transparent;color:var(--m0);cursor:pointer;align-items:center;justify-content:center}
+  .menu-btn svg{width:24px;height:24px}
+
+  /* ===== hero: the turning block first, then the promise, then outside → inside by season (owner's layout, 2026-12-16) ===== */
+  .hero{--h1:clamp(40px,5.4vw,82px);position:relative;background:var(--m1);overflow:hidden;overflow:clip}  /* clip, not a scroll container: the light pass leaving it is no layout shift */
+  .below{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.92fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(18px,3vh,44px) clamp(30px,5vh,56px)}
+  .hero .marble{position:absolute;inset:0;z-index:0;background:var(--veins-dark),radial-gradient(90% 70% at 70% 10%,var(--m0),var(--m1) 55%,var(--m2));background-size:1400px 1000px,auto;opacity:1}
+  .hero h1{font-size:var(--h1);line-height:1.16}
+  .hero h1 span{display:block}
+  .lead{font-size:clamp(17px,1.35vw,19px);color:var(--ink2);max-width:34em;margin-top:16px;text-wrap:pretty}
+
+  /* summer / winter: outside on the street → inside the house, and the amperes the ICF house saves to hold it */
+  .season{margin-top:18px;max-width:520px}
+  .sw{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:rgba(24,58,118,.08)}
+  html:not(.js) .sw{display:none}
+  .sw button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 18px;border:0;border-radius:7px;font:600 16px/1.2 var(--body);background:transparent;color:#0c1c40;cursor:pointer;transition:background var(--dur-ui) var(--ease-settle),color var(--dur-ui) var(--ease-settle)}
+  .sw button:hover{background:rgba(24,58,118,.08)}
+  .sw button[aria-pressed=true]{background:var(--s4);color:var(--m0)}
+  .sw svg{width:18px;height:18px;flex:none}
+  .io{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:8px;margin-top:12px}
+  .io-c{display:grid;align-content:center;gap:2px;padding:10px 14px;border-radius:10px}
+  .io-c small{font:600 14px/1.3 var(--body)}
+  .io-c b{font:700 40px/1 var(--num);direction:ltr;unicode-bidi:isolate;text-align:right}
+  .io-ar{align-self:center;font-size:22px;color:var(--ink2)}
+  .io-out{background:#fff0e3;color:#8a2f08;box-shadow:inset 0 0 0 1px #ffd5b4}
+  .io-out b{color:#d9480f}
+  .season.win .io-out{background:#e7f6fc;color:#0b4a63;box-shadow:inset 0 0 0 1px #bfe6f5}
+  .season.win .io-out b{color:#13739e}
+  .io-in{background:var(--s4);color:var(--m0)}
+  .io-note{margin-top:10px;font:500 16px/1.55 var(--body);color:var(--ink2);text-wrap:pretty}
+  .io-note b{font:700 22px/1 var(--num);color:var(--s4)}
+  /* every wall against ICF for the chosen season: the calculator's own model, walls only, 150 m², one floor */
+  .vs{margin-top:14px}
+  .vs-q{font:600 15.5px/1.45 var(--body);color:var(--ink);text-wrap:pretty}
+  .vs ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:7px}
+  .vs li{display:grid;grid-template-columns:7.4em minmax(0,1fr) 2.4em;align-items:center;gap:10px;font:500 14.5px/1.3 var(--body);color:var(--ink2)}
+  .vs-b{height:10px;border-radius:5px;background:rgba(24,58,118,.08);overflow:hidden}
+  .vs-b i{display:block;height:100%;width:var(--w,0%);border-radius:inherit;background:#f0874a}
+  .season.win .vs-b i{background:#62b2d6}
+  .vs li b{font:700 16px/1 var(--num);direction:ltr;unicode-bidi:isolate;text-align:left;color:var(--ink)}
+  .vs li.is-icf{color:var(--s4);font-weight:700}
+  .vs li.is-icf .vs-b i{background:var(--s4)}
+  .vs li.is-icf b{color:var(--s4)}
+  .vs-foot{margin-top:8px;font-size:13px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
+  @media (prefers-reduced-motion:no-preference){.vs-b i{transition:width var(--dur-ui) var(--ease-settle),background-color var(--dur-ui) var(--ease-settle)}}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;max-width:520px}
+  .hero-cta .btn{flex:1 1 150px}
+  .hero-cta .btn-ghost{color:var(--s4)}
+
+  .area-row{display:flex;align-items:center;gap:16px;margin-top:4px}
+  .area-row output{flex:none;min-width:5.5em;font:700 24px/1 var(--body);color:var(--m0);text-align:left}
+
+  /* range: a groove cut in the stone with a marble knob */
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;width:100%;height:32px;background:transparent;cursor:pointer;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--track-fill,var(--m3)) var(--p,50%),rgba(0,0,0,.45) var(--p,50%));box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+  input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:rgba(0,0,0,.45)}
+  input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--track-fill,var(--m3))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--m1) 60%,var(--m3));box-shadow:0 3px 8px rgba(0,0,0,.55)}
+  input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--m1) 60%,var(--m3));box-shadow:0 3px 8px rgba(0,0,0,.55)}
+
+  /* the niche: a carved door frame cut into the ground */
+  .niche{position:relative;margin:calc(-1 * var(--course)) 0 0;padding:16px 16px 14px;border-radius:999px 999px 10px 10px / 340px 340px 10px 10px;background:#7f8d98;box-shadow:0 30px 50px -30px rgba(23,57,115,.8)}
+  .niche-in{position:relative;border-radius:999px 999px 6px 6px / 320px 320px 6px 6px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#265dbc 0%,#204e9d 55%,#1c4387 100%)}
+  .stage{position:relative;height:clamp(300px,34vw,380px);cursor:grab;touch-action:pan-y pinch-zoom}
+  .stage:active{cursor:grabbing}
+  /* the still block shows first; the live one fades in over it once three.js has drawn its first frame */
+  .stage .poster{position:absolute;inset:0;display:block}
+  .stage .poster img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+  .stage.ready .poster{visibility:hidden}
+  .stage canvas{opacity:0;transition:opacity var(--dur-hand) var(--ease-settle)}
+  .stage canvas.shown{opacity:1}
+  .niche .icf3d-lbl span{background:var(--m0);color:var(--s4);font:600 14px/1.5 var(--body);border-radius:6px;padding:4px 11px 3px;box-shadow:0 10px 18px -10px rgba(4,14,40,.9)}
+  .niche .icf3d-lbl::before{background:var(--m0)}
+  .niche .icf3d-lbl::after{background:var(--m0);box-shadow:0 0 0 3px var(--s3)}
+  @media (max-width:620px){.niche .icf3d-lbl span{font-size:12.5px;padding:3px 9px 2px}}
+  .stage .hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;font-size:13px;font-weight:500;color:var(--pale);background:rgba(24,58,118,.78);border-radius:6px;padding:3px 12px;transition:opacity .4s;pointer-events:none}
+  .stage.ready .hint{transition-delay:.8s}
+  .stage.touched .hint,.stage:not(.ready) .hint{opacity:0;transition-delay:0s}
+  .sill{padding:12px 6px 2px;color:var(--s4)}
+  .modes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  .modes button{font:500 15px/1.3 var(--body);padding:8px 14px;border-radius:6px;border:0;cursor:pointer;background:rgba(24,58,118,.06);color:#0c1c40;transition:background .2s}
+  .modes button:hover{background:rgba(24,58,118,.14)}
+  .modes button.on{background:var(--s4);color:var(--m0)}
+  /* while the block builds itself, the lit chip shows how long it stays: a line drawn from the RTL start */
+  .modes.touring button.on{position:relative;overflow:hidden}
+  .modes.touring button.on::after{content:"";position:absolute;inset-inline:10px;bottom:4px;height:2px;border-radius:2px;background:currentColor;opacity:.55;transform-origin:100% 50%;animation:dwell var(--dwell,4s) var(--ease-heat) both}
+  .modes.touring.held button.on::after{animation-play-state:paused}
+  .modes.touring button.on[data-mode=pour]::after{content:none}
+  @keyframes dwell{from{transform:scaleX(0)}to{transform:none}}
+  .mode-cap{margin-top:8px;min-height:calc(2 * 1.65em);text-align:center;font-size:14.5px;line-height:1.65;color:#0c1c40;text-wrap:pretty;transition:opacity var(--dur-ui) var(--ease-settle)}
+  .mode-cap.out{opacity:0;transition:opacity var(--dur-ui-out) var(--ease-sink)}
+
+  /* ===== the descent: each section a little deeper and cooler ===== */
+  .sec{position:relative;padding:clamp(80px,10vw,128px) 0;background:linear-gradient(var(--from),var(--to));isolation:isolate;overflow-x:clip}
+  .sec::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--veins-dark);background-size:1400px 1000px;opacity:var(--vein,.55);pointer-events:none}
+  .sec.dark{color:var(--pale);--focus:var(--m0)}
+  .sec.dark::before{background-image:var(--veins-light);opacity:var(--vein,.4)}
+  .sec-head{max-width:820px;margin-bottom:clamp(36px,5vw,56px)}
+  .sec-head h2{font-size:clamp(34px,4.6vw,62px);line-height:1.22}
+  .sec-head p{margin-top:16px;font-size:clamp(17px,1.4vw,20px);color:var(--ink2);max-width:40em}
+  .dark .sec-head p{color:var(--pale2)}
+  .center{text-align:center;margin-inline:auto}
+  .center p{margin-inline:auto}
+  .groove{height:2px;border:0;margin:0;background:linear-gradient(90deg,transparent,rgba(23,57,115,.25) 15%,rgba(23,57,115,.25) 85%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.5)}
+  .dark .groove{background:linear-gradient(90deg,transparent,rgba(0,0,0,.6) 15%,rgba(0,0,0,.6) 85%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+
+  /* wall: where the heat gets in */
+  .wall{--from:var(--m0);--to:var(--m1)}
+  /* one drawing cut into three: the sun over both houses, then the block house (read first, on the RTL start side) and the ICF house */
+  .houses{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,540px));justify-content:center;column-gap:clamp(24px,4vw,64px)}
+  .houses svg{width:100%;height:auto;overflow:visible}
+  .houses .sun{grid-column:1/-1;justify-self:center;width:clamp(96px,10vw,150px);margin-bottom:calc(-1 * clamp(24px,2.6vw,37px));position:relative;z-index:1}
+  /* the wall picker sits over the block house (the RTL start edge of the drawing); without the script it is hidden */
+  .wall-pick{max-width:calc(2 * 540px + clamp(24px,4vw,64px));margin:0 auto clamp(18px,2.6vw,30px)}
+  html:not(.js) .wall-pick{display:none}
+  /* the block house follows the chosen wall: material, columns or none, and a wall stroke that thins with the wall's U-value */
+  .h-block .wf{opacity:0;transition:opacity 300ms var(--ease-settle)}
+  .houses[data-kind=block] .wf-block,.houses[data-kind=foam] .wf-block,.houses[data-kind=red] .wf-red,.houses[data-kind=brick] .wf-brick,.houses[data-kind=thermo] .wf-thermo{opacity:1}
+  .h-block .frame,.h-block .lbl-col{transition:opacity 300ms var(--ease-settle)}
+  .houses[data-kind=block] .h-block .frame,.houses[data-kind=block] .h-block .lbl-col{opacity:0}
+  .houses[data-kind=block] .h-block .h-col,.houses[data-kind=block] .h-block .r-frame{display:none}
+  .houses:not([data-kind=block]) .h-block .h-wall3,.houses:not([data-kind=block]) .h-block .r-open{display:none}
+  .h-block .cap{display:none}
+  .houses[data-kind=block] .cap-block,.houses[data-kind=red] .cap-red,.houses[data-kind=brick] .cap-brick,.houses[data-kind=thermo] .cap-thermo,.houses[data-kind=foam] .cap-foam{display:inline}
+  /* stroke = 5 × √(U ÷ U of the block), U from the Iraqi Thermal Insulation Code (since 2026-12-16) */
+  .houses[data-kind=brick] .wall-heat{stroke-width:5.9}
+  .houses[data-kind=red] .wall-heat{stroke-width:5}
+  .houses[data-kind=thermo] .wall-heat{stroke-width:4.5}
+  .houses[data-kind=foam] .wall-heat{stroke-width:3.2}
+  .points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:clamp(24px,3vw,48px);row-gap:0;margin-top:clamp(36px,4vw,56px)}
+  .points > div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+  .points .num{grid-row:1}
+  .points > div > h3{grid-row:2}
+  .points > div > p{grid-row:3}
+  .points h3{font-size:clamp(22px,2vw,28px);line-height:1.35}
+  .points p{margin-top:8px;color:var(--ink2);text-wrap:pretty}
+  .points .num{display:block;align-self:end;font:700 clamp(40px,4vw,58px)/1.1 var(--num);color:var(--s3);margin-bottom:6px}
+  .points .num small{font:500 15px/1.4 var(--body);color:var(--ink2);margin-inline-start:6px}
+  .meaning{margin-top:clamp(40px,5vw,64px);padding-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:baseline}
+  .meaning b{font:700 clamp(30px,3vw,42px)/1.2 var(--kufi);color:var(--s3)}
+  .meaning p{color:var(--ink2);max-width:46em}
+
+  /* calculator: the last marble room before the ground line, so its secondary text goes darker with the ground */
+  .calc{--from:var(--m2);--to:var(--m3);--vein:.4}
+  .calc .sec-head p,.calc details.how,.calc .price label,.calc .walls-cap{color:#1c458b}
+  .calc-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,60px);align-items:start}
+  .controls{display:grid;gap:26px}
+  .field > span,.field legend{display:block;font-weight:600;font-size:16px;margin-bottom:6px;padding:0}
+  .field{border:0;margin:0;padding:0;min-width:0}
+  .field .row{display:flex;align-items:center;gap:16px}
+  .field output{flex:none;min-width:5em;font:700 26px/1 var(--body);color:var(--s3);text-align:left}
+  output[data-out="tout"]{direction:ltr;unicode-bidi:isolate}
+  .calc input[type=range]{--track-fill:var(--s2)}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg label{position:relative}
+  .seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .seg span{display:block;padding:9px 16px;border-radius:6px;font-weight:500;font-size:15.5px;background:rgba(24,58,118,.1);color:var(--s4);transition:background .2s}
+  .seg input:checked + span{background:var(--s4);color:var(--m0)}
+  .seg input:focus-visible + span{outline:3px solid var(--s4);outline-offset:2px}
+  @media (min-width:641px){.seg-wall{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}}
+  .walls2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px)}
+  .walls-cap{margin-top:12px;font-size:15px;line-height:1.6;text-wrap:pretty}
+  .side{border-radius:10px;overflow:hidden;background:var(--s3);color:var(--pale);box-shadow:0 24px 40px -28px rgba(4,14,40,.9)}
+  .side canvas{width:100%;height:190px;background:#193d7b}
+  .side .lab{padding:14px 18px 16px}
+  .side h3{font-size:clamp(19px,1.6vw,23px);line-height:1.4}
+  .side .kw{font:700 clamp(34px,3.4vw,46px)/1.1 var(--num);margin-top:6px}
+  .side .kw small{font:500 15px/1.4 var(--body);color:var(--pale2);margin-inline-start:6px}
+  .side.other .kw{color:#ffb065}
+  .side.icf .kw{color:var(--cool-pale)}
+  .side ul{margin-top:8px;font-size:15px;color:var(--pale2);display:grid;gap:2px}
+  .side ul b{color:var(--m0);font-weight:600}
+  .verdict{margin-top:22px;padding-top:22px;border-top:2px solid rgba(23,57,115,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px 24px}
+  .verdict > .wa-link{margin-top:6px}
+  .verdict p{font:600 clamp(20px,1.8vw,24px)/1.45 var(--body);color:var(--s4)}
+  .verdict p b{font:700 clamp(40px,4vw,56px)/1 var(--num);margin-inline:4px}
+  .verdict-txt{display:grid;gap:10px}
+  .price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .price label{font-size:15.5px;font-weight:500;color:var(--s4)}
+  .price input{width:150px;font:600 17px/1.2 var(--num);color:var(--s4);background:rgba(255,255,255,.6);border:1.5px solid rgba(23,57,115,.38);border-radius:6px;padding:8px 12px;min-height:42px}
+  .price input::placeholder{color:#46535d;font-family:var(--body);font-weight:400}
+  .price input:focus-visible{outline:3px solid var(--s4);outline-offset:2px}
+  .verdict p.money{font:500 16px/1.6 var(--body);color:#1f4b96;max-width:46ch}
+  .verdict p.money b{font:700 18px/1 var(--num);margin:0;color:var(--s4)}
+  .verdict p.cost{padding-top:10px;border-top:2px solid rgba(23,57,115,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+  .verdict p.cost a{font-weight:600;color:var(--s4)}
+  .verdict p.wall-note{font-size:15px;padding-top:10px;border-top:2px solid rgba(23,57,115,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+  details.how{margin-top:30px;max-width:900px}
+  details.how summary{cursor:pointer;font-weight:600;color:var(--s3)}
+  details.how ul{margin-top:12px;display:grid;gap:6px;font-size:15.5px;color:var(--ink);list-style:disc;padding-inline-start:22px}
+
+  /* the comparison: heat through one square metre of wall */
+  .compare{--from:var(--m1);--to:var(--m2);--vein:.45}
+  .rank{display:grid}
+  .rank li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:12px 28px;align-items:center;padding:18px 0;border-bottom:2px solid rgba(23,57,115,.18);box-shadow:0 1px 0 rgba(255,255,255,.3)}
+  .rank .name b{display:block;font:700 21px/1.4 var(--kufi);color:var(--s4)}
+  .rank .name span{display:block;font-size:15px;color:#1f4b96;line-height:1.6;text-wrap:balance}
+  /* every bar is its wall's U-value against the block's, so the bars read as true ratios even with scripts off;
+     a carved notch marks every ICF wall's worth of heat along the track */
+  .rank .track{position:relative;height:22px;border-radius:4px;background:rgba(23,57,115,.22);box-shadow:inset 0 2px 3px rgba(0,0,0,.25);overflow:hidden}
+  .rank .track::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to left,transparent 0 calc(22.15% - 2px),rgba(23,57,115,.38) calc(22.15% - 2px) calc(22.15% - 1px),rgba(255,255,255,.28) calc(22.15% - 1px) 22.15%)}
+  .rank .fill{display:block;height:100%;width:calc(var(--w) * 1%);background:linear-gradient(90deg,var(--fire),var(--heat));border-radius:4px}
+  .rank .val{font:700 24px/1.2 var(--num);color:var(--s4);text-align:left}
+  .rank .val small{display:block;font:500 13px/1.4 var(--body);color:#1f4b96}
+  .rank li.best .name b{font-size:30px}
+  .rank li.best .fill{background:var(--cool)}
+  .rank li.best .val{color:var(--s4);font-size:34px}
+  .bulb{margin-top:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;max-width:960px}
+  .bulb svg{width:64px;height:64px;color:var(--s4)}
+  .bulb p{font:500 clamp(18px,1.6vw,21px)/1.7 var(--body);color:var(--s4)}
+  .bulb b{font-family:var(--num);font-size:1.15em}
+  details.calcnote{margin-top:22px;max-width:960px;color:var(--ink)}
+  details.calcnote summary{cursor:pointer;font-weight:600}
+  .rtable{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+  .rtable th,.rtable td{padding:9px 12px;border-bottom:1px solid rgba(23,57,115,.2);text-align:right}
+  .rtable th{font-weight:600}
+  .rtable td:last-child,.rtable th:last-child{text-align:left}
+
+  /* facts carved in the dark stone */
+  .strength{--from:var(--s1);--to:var(--s2)}
+  .fire{--from:var(--s2);--to:var(--s2)}
+  .sec.fire{padding-top:clamp(48px,6vw,72px)}  /* fire continues strength's ground, so no full seam between them */
+  .standards{--from:var(--s2);--to:var(--s3)}
+  .lead-fact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;padding-bottom:clamp(30px,4vw,48px);border-bottom:2px solid rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+  .lead-fact .big{font:700 clamp(84px,10vw,160px)/1 var(--num);color:var(--m0)}
+  .lead-fact .big small{display:block;font:600 clamp(18px,1.8vw,24px)/1.4 var(--body);color:var(--pale);margin-top:6px}
+  .lead-fact h3{font-size:clamp(24px,2.5vw,34px);line-height:1.35;color:var(--m0)}
+  .lead-fact p{margin-top:10px;color:var(--pale2);max-width:58ch;text-wrap:pretty}
+  .inscr li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:6px 32px;align-items:baseline;padding:24px 0;border-bottom:2px solid rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+  .inscr b{font:700 clamp(32px,3vw,44px)/1.15 var(--num);color:var(--m0)}
+  .inscr b small{font:500 15px/1.4 var(--body);color:var(--pale);margin-inline-start:6px}
+  .inscr h3{font-size:clamp(19px,1.6vw,23px);line-height:1.4;color:var(--m0)}
+  .inscr p{margin-top:6px;color:var(--pale2);font-size:16.5px;max-width:62ch;text-wrap:pretty}
+  .lead-fact cite,.inscr cite{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:#b4c1ca}
+  .lead-fact cite a,.inscr cite a{color:inherit}
+  .note-pale{margin-top:clamp(36px,4vw,52px);font-size:15px;color:var(--pale2);max-width:62em}
+
+  .std{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px)}
+  .std li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 22px;padding:20px 0;border-bottom:2px solid rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+  .std b{font:700 19px/1.4 var(--num);color:var(--m0);direction:ltr;text-align:right;unicode-bidi:isolate}
+  .std p{font-size:16px;color:var(--pale2);text-wrap:pretty}
+  .std small{display:block;color:#b4c1ca;font-size:13.5px;margin-top:2px}
+  .world{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,60px);align-items:start}
+  .world h3{font-size:clamp(24px,2.5vw,34px);line-height:1.35;color:var(--m0)}
+  .world p{margin-top:12px;color:var(--pale2)}
+  .countries{display:flex;flex-wrap:wrap;gap:8px 10px}
+  .countries span{padding:6px 14px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--pale);font-size:15.5px}
+  .std b.ar{direction:rtl;font-family:var(--kufi)}
+  /* phones fold each fact's paragraph and source behind one tap; wider screens never see the switch */
+  details.fold > summary{display:none}
+  details.fold > summary svg{width:13px;height:13px;flex:none}
+
+  /* who builds it: three frames from one of our sites, then the plain facts */
+  .us{--from:var(--s4);--to:var(--s4)}
+  .nw{white-space:nowrap}
+  .site-row{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:start;gap:clamp(16px,2vw,28px)}
+  .site{margin:0;display:grid;gap:12px;align-content:start}
+  .site .arch{display:block;padding:8px;border-radius:999px 999px 8px 8px / 160px 160px 8px 8px;background:#6c7b87;box-shadow:0 24px 40px -26px #000}
+  .site img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 62%;border-radius:999px 999px 4px 4px / 150px 150px 4px 4px;background:var(--s4)}
+  .site figcaption{font-size:15.5px;line-height:1.6;color:var(--pale2)}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin:clamp(32px,4vw,48px) 0 0}
+  .facts > div{padding:18px 0;border-bottom:2px solid rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+  .facts dt{font:600 14px/1.4 var(--body);color:#b4c1ca}
+  .facts dd{margin:6px 0 0;font-size:17px;line-height:1.65;color:var(--m0)}
+  .facts dd a{color:inherit;text-decoration:none}
+  .facts dd a:hover{text-decoration:underline}
+  .us .btn{margin-top:clamp(28px,3vw,40px)}
+  /* the page's references close it, in the footer, with the honesty line in plain sight */
+  .refs{width:100%;padding-top:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .standards .refs{margin-top:clamp(28px,4vh,44px)}
+  .refs > p{font-size:13.5px;line-height:1.7;color:var(--pale2);max-width:70em;text-wrap:pretty}
+  details.sources{margin-top:10px;color:var(--pale2);font-size:15px}
+  details.sources summary{cursor:pointer;font-weight:600;color:var(--m0)}
+  details.sources ul{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:6px 28px;list-style:disc;padding-inline-start:20px}
+  details.sources a{color:var(--pale)}
+  details.sources .src-note{margin-top:10px;font-size:13.5px;line-height:1.7;color:var(--pale2);max-width:70em;text-wrap:pretty}
+
+  /* warranty: one plaque */
+  .warranty{--from:var(--s4);--to:var(--s4)}
+  .tablet{display:grid;grid-template-columns:auto minmax(0,34em);justify-content:center;column-gap:clamp(32px,5vw,80px);row-gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:16px;background:var(--veins-dark),linear-gradient(160deg,var(--m0),var(--m2));background-size:1400px 1000px,auto;color:var(--ink);box-shadow:0 40px 60px -40px #000;--focus:var(--s4);--rake-a:.55}
+  .tablet .fifty{font:700 clamp(110px,14vw,210px)/.95 var(--num);color:var(--s3)}
+  .tablet .fifty small{display:block;font-size:.2em;text-align:center;letter-spacing:.02em}
+  .tablet h2{font-size:clamp(30px,3.6vw,48px);line-height:1.25}
+  .tablet p{margin-top:12px;color:var(--ink2);max-width:36em}
+  .tablet .btn{margin-top:20px}
+
+  /* steps: down the serdab stairs */
+  .steps-sec{--from:var(--s3);--to:var(--s3)}
+  .stairs{display:grid;gap:0;counter-reset:s}
+  /* every tread the same width, so each one steps down by the same amount at any screen size */
+  .stairs li{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr);gap:22px;align-items:center;padding:20px 26px;margin-inline-start:calc(var(--i) * clamp(18px,4.4vw,72px));width:min(720px,100% - 4 * clamp(18px,4.4vw,72px));background:#2252a5;border-radius:3px;border-bottom:8px solid #1a3e7e}
+  .stairs li + li{margin-top:10px}
+  .stairs li::before{counter-increment:s;content:counter(s,arabic-indic);font:700 52px/1 var(--num);color:var(--m1);text-align:center}
+  .stairs b{display:block;font:700 22px/1.4 var(--kufi);color:var(--m0)}
+  .stairs span{color:var(--pale2);font-size:16px}
+
+  /* reels: arched niches */
+  .reels{--from:var(--s3);--to:var(--s4)}
+  .reel-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);max-width:930px}  /* three reels since 2026-12-16 (the site tour came off at his word) */
+  .reel{display:grid;gap:12px;align-content:start}
+  .reel .arch{position:relative;padding:8px;border-radius:999px 999px 8px 8px / 160px 160px 8px 8px;background:#6c7b87;box-shadow:0 24px 40px -26px #000}
+  .reel video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:999px 999px 4px 4px / 150px 150px 4px 4px;background:#000}
+  .reel .play{position:absolute;inset:8px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;color:#fff}
+  .reel .play span{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:rgba(24,58,118,.72);box-shadow:0 12px 22px -10px rgba(4,14,40,.9);transition:transform .25s}
+  .reel .play:hover span{transform:scale(1.08)}
+  .reel .play svg{width:28px;height:28px;margin-inline-start:4px}
+  .reel.playing .play,html:not(.js) .reel .play{display:none}
+  .reel h3{font-size:clamp(19px,1.6vw,23px);line-height:1.4;color:var(--m0)}
+  .reel p{font-size:15px;color:var(--pale2);text-wrap:pretty}
+  .reel .ig{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--pale);text-decoration:none}
+  .reel .ig svg{width:18px;height:18px}
+  .reel .ig:hover{text-decoration:underline}
+  .reel .ig[hidden]{display:none}
+  .explain{margin-top:clamp(52px,6vw,84px)}
+  .explain-head h3{font:700 clamp(22px,2vw,28px)/1.35 var(--kufi);word-spacing:.16em;color:var(--m0)}
+  .explain-head p{margin-top:8px;max-width:40em;font-size:16px;color:var(--pale2)}
+  .ex-row{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,16.5vw,206px);gap:clamp(14px,1.6vw,22px);margin:8px -8px 0;padding:18px 8px 16px;scroll-padding-inline:8px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 52px);mask-image:linear-gradient(to right,transparent 0,#000 52px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#6c7b87 transparent}
+  .ex-row.at-end{-webkit-mask-image:none;mask-image:none}
+  .ex-open{display:grid;gap:10px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;text-decoration:none;cursor:pointer}
+  .ex .arch{position:relative;display:block;padding:6px;border-radius:999px 999px 8px 8px / 118px 118px 8px 8px;background:#6c7b87;box-shadow:0 22px 36px -26px #000}
+  .ex img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:999px 999px 4px 4px / 110px 110px 4px 4px;background:#183a76}
+  .ex .play{position:absolute;inset:6px;display:grid;place-items:center;color:#fff}
+  .ex .play > span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(24,58,118,.74);box-shadow:0 12px 22px -10px rgba(4,14,40,.9);transition:transform .25s}
+  .ex .play svg{width:24px;height:24px;margin-inline-start:3px}
+  .ex-open:hover .play > span{transform:scale(1.08)}
+  .ex-open:focus-visible{outline:none}
+  .ex-open:focus-visible .arch{outline:3px solid var(--m0);outline-offset:3px}
+  .ex .dur{position:absolute;bottom:14px;inset-inline-end:14px;z-index:1;padding:3px 9px 2px;border-radius:6px;background:rgba(24,58,118,.8);font:600 13.5px/1.4 var(--num);color:var(--m0)}
+  .explain-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+  .ex-nav{display:none;gap:8px}
+  .ex-nav button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:8px;background:rgba(221,228,232,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px -12px rgba(4,14,40,.9);color:var(--m0);cursor:pointer;transition:background .2s}
+  .ex-nav button:hover{background:rgba(221,228,232,.18)}
+  .ex-nav button:focus-visible{outline:3px solid var(--m0);outline-offset:2px}
+  .ex-nav svg{width:20px;height:20px}
+  @media (hover:hover) and (min-width:900px){.ex-nav{display:flex}}
+  .ex-title{min-height:calc(2 * 1.45em);font:600 16px/1.45 var(--body);color:var(--m0);text-wrap:balance}
+  .ex-meta{margin-top:-4px;font-size:13.5px;line-height:1.5;color:var(--pale2);text-wrap:pretty}
+  .ex-meta .nw{white-space:nowrap}
+  .ig-dialog{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:10px;background:#183a76;color:var(--pale);box-shadow:0 40px 60px -40px #000;overflow:hidden;--focus:var(--m0)}
+  .ig-dialog[open]{display:flex;flex-direction:column}
+  .ig-dialog::backdrop{background:rgba(4,13,36,.8)}
+  /* the plaque is lowered into place; it leaves by fading only */
+  @media (prefers-reduced-motion:no-preference){
+    .ig-dialog{opacity:0;transition:opacity var(--dur-ui-out) var(--ease-sink),overlay var(--dur-ui-out) allow-discrete,display var(--dur-ui-out) allow-discrete}
+    .ig-dialog[open]{opacity:1;transform:none;transition:opacity var(--dur-ui) var(--ease-settle),transform 260ms var(--ease-settle),overlay var(--dur-ui) allow-discrete,display var(--dur-ui) allow-discrete}
+    @starting-style{.ig-dialog[open]{opacity:0;transform:translateY(-8px)}}
+    .ig-dialog::backdrop{background:rgba(4,13,36,0);transition:background-color var(--dur-ui-out) var(--ease-sink),overlay var(--dur-ui-out) allow-discrete,display var(--dur-ui-out) allow-discrete}
+    .ig-dialog[open]::backdrop{background:rgba(4,13,36,.8);transition:background-color var(--dur-ui) var(--ease-settle),overlay var(--dur-ui) allow-discrete,display var(--dur-ui) allow-discrete}
+    @starting-style{.ig-dialog[open]::backdrop{background:rgba(4,13,36,0)}}
+  }
+  .ig-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;padding-inline:16px 12px}
+  .ig-bar b{font:600 16px/1.4 var(--body);color:var(--m0)}
+  .ig-close{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:8px;background:rgba(221,228,232,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px -12px rgba(4,14,40,.9);color:var(--m0);cursor:pointer}
+  .ig-close svg{width:20px;height:20px}
+  .ig-close:focus-visible{outline:3px solid var(--m0);outline-offset:2px}
+  .ig-frame{flex:1 1 auto;min-height:0;overflow-y:auto;background:#fff}
+  .ig-frame iframe{display:block;width:100%;height:640px;border:0}
+  .ig-out{display:block;padding:12px 16px 14px;font-size:15px;color:var(--pale)}
+  .follow{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:18px}
+  .follow a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:999px;background:rgba(221,228,232,.08);box-shadow:inset 0 0 0 1px rgba(221,228,232,.22);color:var(--m0);text-decoration:none;font-size:15.5px;font-weight:500;transition:background .2s}
+  .follow a:hover{background:rgba(221,228,232,.16)}
+  .follow a:focus-visible{outline:3px solid var(--m0);outline-offset:3px}
+  .follow svg{width:20px;height:20px;flex:none}
+  .follow bdi{font-size:14px;color:var(--pale2);font-weight:400}
+  footer .foot-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+  /* address, phones and hours close every page (owner's word, 2026-12-16) */
+  footer .foot-contact{width:100%;list-style:none;margin:0;padding:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .foot-contact li{display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+  .foot-contact svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--m0)}
+  .foot-contact a{display:inline-block;padding-block:2px;color:var(--m0);font-weight:600}
+
+  /* faq */
+  .faq-sec{--from:var(--s4);--to:var(--s4);--vein:.3}
+  .faq{max-width:900px;margin-inline:auto}
+  .faq details{border-bottom:2px solid rgba(0,0,0,.55);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+  .faq summary{cursor:pointer;list-style:none;padding:22px 0;display:flex;justify-content:space-between;gap:20px;align-items:center;font:600 clamp(18px,1.6vw,21px)/1.5 var(--body);color:var(--m0)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary svg{flex:none;width:22px;height:22px}
+  .faq details p{padding:0 0 22px;color:var(--pale2);max-width:62ch;text-wrap:pretty}
+
+  /* one disclosure style: no browser triangle, a carved plus at the inline end that turns to a cross */
+  summary{list-style:none}
+  summary::-webkit-details-marker{display:none}
+  details summary > svg{transition:transform 260ms var(--ease-settle)}
+  details[open] > summary > svg{transform:rotate(45deg)}
+  details.how summary,details.calcnote summary,details.sources summary{display:inline-flex;align-items:center;gap:10px}
+  details.how summary svg,details.calcnote summary svg,details.sources summary svg{width:14px;height:14px;flex:none}
+  /* where the browser can animate to auto height, an opened answer is lowered into view */
+  @media (prefers-reduced-motion:no-preference){
+    @supports selector(::details-content){
+      :root{interpolate-size:allow-keywords}
+      details::details-content{block-size:0;overflow:clip;transition:block-size 260ms var(--ease-settle),content-visibility 260ms allow-discrete}
+      details[open]::details-content{block-size:auto}
+    }
+  }
+
+  /* the serdab floor */
+  .cta{--from:var(--s4);--to:#16366c;text-align:center}
+  .cta h2{font-size:clamp(40px,6vw,88px);line-height:1.15}
+  .cta p{margin:18px auto 0;max-width:34em;color:var(--pale2);font-size:clamp(17px,1.4vw,20px)}
+  .big-phone{display:inline-block;margin:28px 0 24px;font:700 clamp(40px,6.2vw,84px)/1.1 var(--num);color:var(--m0);text-decoration:none}
+  .cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+  footer{background:#16366c;color:#aebbc5;font-size:15px;padding:30px 0 34px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);--focus:var(--m0)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+  .by{display:flex;align-items:center;gap:12px}
+  .by b{display:block;color:var(--m0);font-weight:600}
+  .logo{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#fff}
+  .logo img{width:100%;height:100%}
+  footer a{color:var(--pale)}
+  footer .copy{width:100%;text-align:center;font-size:13.5px;padding-top:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+
+  /* the thermometer running down the page: the mercury is a pinned gradient revealed from the top,
+     so the colour at its tip is always the colour of the reading */
+  .rail{position:fixed;left:18px;top:96px;bottom:28px;z-index:40;width:44px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+  .rail .tube{position:relative;flex:1;width:8px;border-radius:8px;background:rgba(23,57,115,.35);box-shadow:inset 0 1px 2px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.35)}
+  .rail .mercury{position:absolute;inset:0;border-radius:8px;background:linear-gradient(var(--merc,var(--fire),var(--heat) 30%,var(--m3) 62%,var(--cool)));clip-path:inset(0 0 calc((1 - var(--p,0)) * 100%) 0 round 8px)}
+  .rail .now{position:absolute;left:14px;top:0;transform:translateY(calc(var(--p,0) * var(--tube-h,0px) - 50%));white-space:nowrap;font:700 20px/1 var(--body);padding:6px 9px 5px;border-radius:6px;background:var(--s4);color:var(--m0);box-shadow:inset 0 0 0 1px rgba(221,228,232,.22),0 6px 14px -6px rgba(0,0,0,.6);overflow:hidden}
+  .rail .now .t{direction:ltr;unicode-bidi:isolate}
+  .rail .now small{display:block;font:500 12px/1.5 var(--body);color:var(--pale2)}
+  .rail .stops{position:absolute;inset:0;pointer-events:auto}
+  .rail .stops a{position:absolute;left:-6px;width:20px;height:20px;transform:translateY(-50%);border-radius:50%;}
+  .rail .stops a::after{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(23,57,115,.55)}
+  .rail .stops a:hover::after{background:var(--s4)}
+  /* where the browser can tie an animation to the scroll itself, the strip, the mercury and the tag need no script at all */
+  @supports (animation-timeline:scroll()){
+    .top::after{clip-path:none;animation:merc-x linear both;animation-timeline:scroll(root block)}
+    .rail .mercury{clip-path:none;animation:merc-y linear both;animation-timeline:scroll(root block)}
+    .rail .now{transform:none;animation:tag-y linear both;animation-timeline:scroll(root block)}
+  }
+  @keyframes merc-x{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes merc-y{from{clip-path:inset(0 0 100% 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}
+  @keyframes tag-y{from{transform:translateY(-50%)}to{transform:translateY(calc(var(--tube-h,0px) - 50%))}}
+
+  /* the stone sill: one bar along the bottom of phones and tablets that carries the live result to WhatsApp */
+  .sill-bar{display:none}
+  .sill-bar svg{width:20px;height:20px;flex:none}
+
+  /* raking light across carved stone, once; fainter and slower the deeper the room */
+  .rake{position:relative}
+  .hero,.wall,.compare,.calc{--rake-a:.55;--rake-d:1600ms}
+  .strength,.fire,.standards,.steps-sec{--rake-a:.42;--rake-d:1900ms}
+  .reels,.warranty,.faq-sec,.cta{--rake-a:.3;--rake-d:2200ms}
+  .tablet{--rake-a:.55}
+  .rake.lit::after{content:"";position:absolute;inset:-6% -2%;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,var(--rake-a)) 50%,transparent 65%);mix-blend-mode:soft-light;animation:rake var(--rake-d) var(--ease-rake) forwards}
+  @keyframes rake{0%{transform:translateX(120%);opacity:1}85%{opacity:1}100%{transform:translateX(-120%);opacity:0}}
+
+  /* a light pass across a result and the button that sends it, added and removed by the script */
+  .pass{position:absolute;inset:-4px -6px;overflow:hidden;pointer-events:none;border-radius:8px}
+  .pass i{position:absolute;inset:0;transform:translateX(120%);background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);mix-blend-mode:soft-light}
+  .btn .pass{inset:0}
+  .btn-marble .pass i{mix-blend-mode:normal;background:linear-gradient(100deg,transparent 30%,rgba(24,58,118,.12) 44%,rgba(255,255,255,.75) 52%,transparent 66%)}
+  .verdict-txt > p:first-child{position:relative}
+  input[type=range]::-webkit-slider-thumb{transition:transform 120ms var(--ease-settle)}
+  input[type=range]::-moz-range-thumb{transition:transform 120ms var(--ease-settle)}
+  input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+  input[type=range]:active::-moz-range-thumb{transform:scale(1.12)}
+
+  /* ===== start states for the authored moments: they exist only while a moment is armed, below the fold,
+     with motion allowed; print, reduced motion and no-script always get the finished page ===== */
+  @media screen and (prefers-reduced-motion:no-preference){
+    /* the wall diagram: heat takes three ways into the block house, and stops at the ICF foam */
+    html.motion .house.armed .hs{stroke-dasharray:1 2;stroke-dashoffset:1.08}  /* past 1, so no round cap peeks out before a stroke starts */
+    html.motion .house.armed .hs:not(.arrived){marker-end:none}
+    html.motion .house.armed .h-room{opacity:0}
+    html.motion .house.armed .i-stop{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center}
+    html.motion .house.playing .hs{animation:draw var(--d) var(--ease-heat) var(--t) forwards}
+    html.motion .house.playing .h-room{animation:wash 500ms var(--ease-settle) 1500ms forwards}
+    html.motion .house.playing .i-stop{animation:land 140ms var(--ease-settle) var(--t) forwards}
+    /* the six bars: all start together and land together, each always in proportion to its U-value */
+    html.motion .rank.armed .fill{transform:scaleX(0);transform-origin:100% 50%}
+    html.motion .rank.armed.play .fill{transform:none;transition:transform var(--dur-fill) var(--ease-fill)}
+    /* the sill sinks straight down out of the way, and rises back */
+    .sill-bar{transition:transform var(--dur-slide) var(--ease-settle),visibility 0s}
+    .sill-bar.away{transition:transform var(--dur-sink) var(--ease-sink),visibility 0s var(--dur-sink)}
+    .sill-bar.sill-init{transition:none}
+  }
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes wash{to{opacity:.16}}
+  @keyframes land{to{opacity:1;transform:none}}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    :root{--dur-hand:150ms;--dur-tick:0ms;--dur-slide:0ms;--dur-sink:0ms;--dur-ui:120ms}
+    .btn,.btn:hover{transition:none;transform:none}
+    .reel .play span,.ex .play > span,.modes button,.seg span,.follow a,.icf3d-lbl,.ex-nav button,details summary > svg,.mode-cap,.h-block .wf,.h-block .frame,.h-block .lbl-col{transition:none}
+    .reel .play:hover span,.ex-open:hover .play > span{transform:none}
+    input[type=range]::-webkit-slider-thumb{transition:none}
+    input[type=range]:active::-webkit-slider-thumb{transform:none}
+    input[type=range]:active::-moz-range-thumb{transform:none}
+  }
+
+  @media (max-width:1180px){
+    .nav{display:none;position:absolute;top:68px;inset-inline:0;background:var(--s4);flex-direction:column;padding:8px 20px 18px;box-shadow:0 20px 30px -20px #000}
+    .nav.open{display:flex}
+    .nav a{padding:12px 6px;font-size:17px}
+    .menu-btn{display:inline-flex}
+    .top .call{display:none}
+    .reading{display:block}
+    /* the menu slab is lowered from the lintel */
+    @media (prefers-reduced-motion:no-preference){
+      .nav{clip-path:inset(0 0 100% 0);transition:clip-path 160ms var(--ease-sink),display 160ms allow-discrete}
+      .nav.open{clip-path:inset(0 0 -40px 0);transition:clip-path 220ms var(--ease-settle),display 220ms allow-discrete}
+      @starting-style{.nav.open{clip-path:inset(0 0 100% 0)}}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .nav{opacity:0;transition:opacity 120ms linear,display 120ms allow-discrete}
+      .nav.open{opacity:1}
+      @starting-style{.nav.open{opacity:0}}
+    }
+    body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+    html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}  /* keyboard focus never lands under the sill */
+    .sill-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:10px;min-height:calc(60px + env(safe-area-inset-bottom));padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--s4);color:var(--m0);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);--focus:var(--m0)}
+    .sill-bar.away{transform:translateY(calc(100% + 1px));visibility:hidden}
+    .sill-res{flex:1;min-width:0;display:grid;line-height:1.25;text-decoration:none;color:inherit}
+    .sill-res[hidden]{display:none}
+    .sill-res small{font:500 13.5px/1.3 var(--body);color:var(--pale2)}
+    .sill-res b{font:700 22px/1.2 var(--num);color:var(--cool-pale)}
+    .sill-res b .u{font:500 15px/1 var(--body);color:var(--m0);margin-inline-start:4px}
+    .sill-bar .wa-link{min-height:44px;padding:8px 18px;font-size:16px;margin-inline-start:auto}
+    .sill-call{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:8px;color:var(--m0);box-shadow:inset 0 0 0 1.5px rgba(221,228,232,.34)}
+  }
+  @media (min-width:641px) and (max-width:1180px){
+    .sill-bar{inset-inline:0;max-width:560px;margin-inline:auto;border-radius:10px 10px 0 0}
+  }
+  @media (max-width:1360px){ .rail{display:none} .top::after{display:block} }
+  @media (min-width:1361px) and (max-width:1599px){
+    main .wrap,footer .wrap{width:min(1240px,100% - 240px)}
+    .rail .now small{display:none}
+  }
+  @media (max-width:980px){
+    .below{grid-template-columns:1fr;gap:0}
+    /* on phones the turning block comes first, then the promise, outside → inside, the two buttons and the line on what we build */
+    .pitch{display:contents}
+    .niche{order:0;max-width:560px;width:100%;margin:0 auto}
+    .hero h1{order:1;margin-top:20px}
+    .season{order:2}
+    .hero-cta{order:3}
+    .lead{order:4}
+    .points{grid-template-columns:1fr;grid-template-rows:none;row-gap:clamp(28px,6vw,40px)}
+    .points > div{display:block}
+    .calc-grid{grid-template-columns:1fr}
+    .rank li{grid-template-columns:minmax(0,1fr) 100px;grid-template-areas:"name val" "track track"}
+    .rank .name{grid-area:name}.rank .track{grid-area:track}.rank .val{grid-area:val}
+    .std{grid-template-columns:1fr}
+    .world{grid-template-columns:1fr}
+    .reel-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .tablet{grid-template-columns:auto minmax(0,1fr)}
+  }
+  @media (max-width:640px){
+    body{font-size:16.5px}
+    .wrap{width:calc(100% - 32px)}
+    .mark small{font-size:11.5px;line-height:1.3}
+    .mark b{font-size:14px;white-space:nowrap}
+    .mark{gap:9px}
+    .mark .lm{gap:5px}
+    .mark .lm svg{width:28px;height:27px}
+    .mark .icf{font-size:24px}
+    .top .wrap{gap:12px}
+    .hero{--h1:clamp(38px,11vw,54px)}
+    .stage{height:240px}
+    .modes button{min-height:44px;padding:10px 12px;font-size:14px}
+    .mode-cap{min-height:calc(3 * 1.65em)}
+    input[type=range]{height:44px}
+    .verdict .wa-link{flex:1 1 100%}
+    .io-c{padding:10px 12px}
+    .io-c b{font-size:36px}
+    /* both walls side by side, so both heat fields stay in view while a control is in reach */
+    .walls2{grid-template-columns:1fr 1fr;gap:10px}
+    .side{display:flex;flex-direction:column}
+    .side canvas{height:120px}
+    .side .lab{padding:10px 12px 12px}
+    .side h3{font-size:16px;line-height:1.35}
+    .side .kw{font-size:30px}
+    .side .kw small{display:block;margin:0;font-size:13px}
+    .side ul{font-size:13.5px;line-height:1.5}
+    .houses{grid-template-columns:minmax(0,1fr);row-gap:12px}
+    .houses .sun{width:64px;margin-bottom:-4px}
+    .houses .lbl{font-size:17px}
+    .houses .cap{font-size:24px}
+    .lead-fact{grid-template-columns:1fr}
+    .inscr li{grid-template-columns:1fr}
+    .std li{grid-template-columns:1fr}
+    /* each fact keeps its number and heading; the paragraph and source wait behind one tap */
+    details.fold > summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:2px;font:600 14.5px/1.4 var(--body);color:var(--pale);cursor:pointer}
+    .std-more > summary{margin-top:16px;padding:0 16px;border:1px solid rgba(221,228,232,.28);border-radius:8px}
+    /* the reels and the site photos become one swipeable row each */
+    .reel-row,.site-row{grid-template-columns:none;grid-auto-flow:column;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 12px;scroll-padding-inline:16px;scrollbar-width:thin;scrollbar-color:#6c7b87 transparent}
+    .reel-row{grid-auto-columns:56vw}
+    .site-row{grid-auto-columns:64vw}
+    .reel,.site{scroll-snap-align:start}
+    .facts{grid-template-columns:1fr}
+    .us .btn{width:100%}
+    .meaning{grid-template-columns:1fr}
+    .tablet{grid-template-columns:1fr;text-align:center}
+    .tablet p{margin-inline:auto}
+    .stairs li{grid-template-columns:56px minmax(0,1fr);gap:14px;padding:16px 18px;width:calc(100% - 4 * 12px);margin-inline-start:calc(var(--i) * 12px)}
+    .stairs li::before{font-size:40px}
+    .ex-row{grid-auto-columns:56vw;gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+    .reel h3{font-size:17px}
+    .cta-actions .btn{flex:1 1 100%}
+    details.how summary,details.calcnote summary,details.sources summary{display:flex;min-height:44px}
+  }
+  @media (max-width:420px){ .top .wrap{gap:10px} }
+  /* the header's name line («القوالب الخرسانية المعزولة») is the longest thing in the bar: narrow phones get it a size smaller */
+  @media (max-width:400px){ .mark b{font-size:13px} }
+  @media (max-width:374px){ .mark{gap:7px} .mark .lm{gap:4px} .mark .lm svg{width:26px;height:25px} .mark .icf{font-size:22px} .top .wrap{gap:8px} }
+  @media (max-width:383px){ .modes button{padding-inline:9px} }
+  @media (max-width:359px){ .reading{display:none} .menu-btn{margin-inline-start:auto} }
+
+/* ===== the app shell: six screens and one tab bar, the same on the website and in the iPhone app ===== */
+  .top{padding-top:env(safe-area-inset-top)}
+  html{scroll-padding-top:calc(76px + env(safe-area-inset-top))}
+  .view[hidden]{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    .view{animation:view-in var(--dur-ui) var(--ease-settle)}
+    @keyframes view-in{from{opacity:0}}
+  }
+  .tabs{display:flex;gap:2px;margin-inline-start:auto}
+  .tabs a{position:relative;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;font-weight:500;font-size:15px;line-height:1.3;text-decoration:none;color:var(--pale2);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+  .tabs a svg{width:20px;height:20px;flex:none}
+  .tabs a:hover{color:var(--m0);background:rgba(255,255,255,.06)}
+  .tabs a.on{color:var(--s4);background:var(--m1)}
+  @media (max-width:1180px){
+    /* phones and tablets: the tabs stand in a row along the bottom, where the thumb is */
+    .tabs{position:fixed;inset:auto 0 0;z-index:60;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;min-height:calc(60px + env(safe-area-inset-bottom));padding:4px max(6px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px,env(safe-area-inset-left));background:var(--s4);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);--focus:var(--m0)}
+    .tabs a{flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:6px 2px 4px;font-size:12px;line-height:1.2;text-align:center;border-radius:8px}
+    .tabs a svg{width:24px;height:24px}
+    .tabs a:hover{background:transparent}
+    .tabs a.on{background:transparent;color:var(--m0)}
+    .tabs a.on::before{content:"";position:absolute;top:-4px;inset-inline:30%;height:3px;border-radius:0 0 3px 3px;background:var(--heat)}
+    /* the call button stays in the lintel as a small tablet, since the sill is gone */
+    .top .call{display:inline-flex;flex:none;width:44px;min-height:44px;padding:0;gap:0}
+    .top .call .ltr{display:none}
+  }
+  @media (min-width:641px) and (max-width:1180px){
+    .tabs{padding-inline:max(calc(50% - 300px),env(safe-area-inset-left))}
+  }
+
+  /* ===== the update note (app only): the reel plaque's frame, centred ===== */
+  .upd{width:min(380px,calc(100vw - 32px))}
+  .upd-in{display:grid;justify-items:center;gap:12px;padding:28px 24px 24px;text-align:center}
+  .upd-mark{width:52px;height:52px;padding:10px;border-radius:50%;background:rgba(255,255,255,.08);fill:none;stroke:var(--heat);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+  .upd h2{margin:4px 0 0;font:700 22px/1.35 var(--body);color:var(--m0)}
+  .upd-why{margin:0;font-size:17px;line-height:1.6;color:var(--pale);text-wrap:pretty}
+  .upd-note{margin:0;font-size:15px;line-height:1.6;color:var(--pale2);text-wrap:pretty}
+  .upd-btns{display:grid;gap:10px;width:100%;margin-top:8px}
+  .upd-btns .btn{width:100%}
+  .upd-btns .btn[hidden]{display:none}
+  .upd-btns .btn-ghost{color:var(--pale)}
+
+  /* ===== the quote request ===== */
+  .quote{--from:var(--s4);--to:var(--s4);--vein:.3;padding-top:clamp(40px,6vw,72px)}
+  .qform{display:grid;gap:18px;max-width:560px}
+  .qform .q{display:block;font:600 16px/1.4 var(--body);color:var(--m0);margin-bottom:6px}
+  .qform .q small,.qform legend small{font-weight:400;color:var(--pale2)}
+  .qform legend{color:var(--m0)}
+  .qform input[type=text],.qform textarea{display:block;width:100%;font:500 17px/1.5 var(--body);color:var(--m0);background:rgba(255,255,255,.06);border:1.5px solid rgba(221,228,232,.3);border-radius:8px;padding:10px 14px;min-height:50px;resize:vertical}
+  .qform input::placeholder,.qform textarea::placeholder{color:#8f9ea9;opacity:1}
+  .qform input:focus-visible,.qform textarea:focus-visible{outline:3px solid var(--m0);outline-offset:2px}
+  .qform input[aria-invalid=true]{border-color:#ffb38a}
+  .qform .seg span{background:rgba(255,255,255,.08);color:var(--pale)}
+  .qform .seg input:checked + span{background:var(--m0);color:var(--s4)}
+  .qform .seg input:focus-visible + span{outline-color:var(--m0)}
+  .qform .qerr{color:#ffc3a3;font-weight:600;font-size:16px}
+  .qform .btn{justify-self:start;margin-top:6px}
+  @media (max-width:640px){ .qform .btn{width:100%} }
+</style>
+<script src="vendor/capacitor.js"></script>
+</head>
+<body>
+
+<!-- icons drawn once: one stroke weight, currentColor -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.6 11.7a8.7 8.7 0 0 1-12.8 7.7L3.4 20.6l1.3-4.3a8.7 8.7 0 1 1 15.9-4.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.2 8.1c.3-.5.9-.5 1.2 0l.8 1.4c.2.4.1.8-.2 1.1l-.5.5a5.2 5.2 0 0 0 2.4 2.4l.5-.5c.3-.3.7-.4 1.1-.2l1.4.8c.5.3.5.9 0 1.2-.9.6-2 .7-2.9.2a8 8 0 0 1-3.6-3.6c-.5-.9-.4-2 .2-2.9z" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 3.8 12 6.3l2.5-2.5M9.5 20.2 12 17.7l2.5 2.5"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3 2"/></g></symbol>
+<symbol id="i-t-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.2 9v12h13.6V9"/><path d="M10 21v-6h4v6"/></g></symbol>
+  <symbol id="i-t-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.2"/><rect x="8" y="5.8" width="8" height="3.6" rx=".8"/></g><g fill="currentColor"><circle cx="8.9" cy="13.2" r="1.1"/><circle cx="12" cy="13.2" r="1.1"/><circle cx="15.1" cy="13.2" r="1.1"/><circle cx="8.9" cy="17.2" r="1.1"/><circle cx="12" cy="17.2" r="1.1"/><circle cx="15.1" cy="17.2" r="1.1"/></g></symbol>
+  <symbol id="i-t-compare" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4.5 20V15"/><path d="M9.5 20V9"/><path d="M14.5 20V12"/><path d="M19.5 20V4"/></g></symbol>
+  <symbol id="i-t-why" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.9v5.6c0 4.6 3.2 8.5 7.5 9.7 4.3-1.2 7.5-5.1 7.5-9.7V5.9z"/><path d="m8.8 12.1 2.2 2.2 4.4-4.6"/></g></symbol>
+  <symbol id="i-t-std" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.4 13.8-1.4 7.4 5-2.7 5 2.7-1.4-7.4"/><path d="m9.4 9 1.8 1.8 3.4-3.5"/></g></symbol>
+  <symbol id="i-t-us" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7.2L12 3v18"/><path d="M12 9h8v12"/><path d="M2.5 21h19"/><path d="M7 10.5h2M7 14.5h2M15 13h2M15 17h2"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#home" aria-label="ICF – الرئيسية">
+      <span class="lm"><svg viewBox="2 4 188 182" width="41" height="40" aria-hidden="true" focusable="false"><defs><pattern id="icfm" x="52" width="8" height="40" patternUnits="userSpaceOnUse"><rect width="8" height="40" fill="#eef1f3"/><rect x="6.8" width="1.2" height="40" fill="#bcc6cd"/></pattern></defs><g stroke="#a9b5be" stroke-width="6.5" stroke-linecap="round"><path d="M100 76 V10"/></g><g fill="#eef1f3" stroke="#97a5af" stroke-width="1.4"><rect x="57" y="38" width="9" height="9" rx="1.5"/><rect x="71" y="38" width="9" height="9" rx="1.5"/><rect x="120" y="38" width="9" height="9" rx="1.5"/><rect x="134" y="38" width="9" height="9" rx="1.5"/></g><rect x="52" y="46" width="32" height="134" fill="url(#icfm)" stroke="#97a5af" stroke-width="1.6"/><rect x="116" y="46" width="32" height="134" fill="url(#icfm)" stroke="#97a5af" stroke-width="1.6"/><rect x="83" y="62" width="34" height="16" fill="#eef1f3" stroke="#97a5af" stroke-width="1.4"/><rect x="84" y="76" width="32" height="104" fill="#6c7b87"/><g fill="#97a5af"><circle cx="89" cy="92" r="1.6"/><circle cx="110" cy="130" r="1.4"/><circle cx="91" cy="166" r="1.6"/><circle cx="108" cy="96" r="1.2"/></g><g fill="#3c4f72" stroke="#a3aeb6" stroke-width="1.6"><circle cx="100" cy="108" r="5"/><circle cx="100" cy="146" r="5"/></g><g fill="none" stroke="#ff8a2e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 82 H44"/><path d="M35 73 L45 82 L35 91"/><path d="M8 114 H44"/><path d="M35 105 L45 114 L35 123"/><path d="M8 146 H44"/><path d="M35 137 L45 146 L35 155"/></g><g fill="none" stroke="#bfeaf7" stroke-width="7" stroke-linecap="round"><path d="M160 82 H184"/><path d="M160 114 H184"/><path d="M160 146 H184"/></g></svg><span class="icf en">ICF</span></span>
+      <span><b>القوالب الخرسانية المعزولة</b><small class="by">BY ASWAAR AL-MOSUL</small></span>
+    </a>
+    <span class="reading" id="readingTop" aria-hidden="true"><span class="t">٤٦°</span></span>
+    <nav class="tabs" id="tabs" aria-label="شاشات ICF">
+      <a href="#home" data-view="home" class="on" aria-current="page"><svg aria-hidden="true"><use href="#i-t-home"/></svg><span>الرئيسية</span></a>
+      <a href="#calc" data-view="calc"><svg aria-hidden="true"><use href="#i-t-calc"/></svg><span>الحاسبة</span></a>
+      <a href="#wall" data-view="compare"><svg aria-hidden="true"><use href="#i-t-compare"/></svg><span>قارن</span></a>
+      <a href="#strength" data-view="why"><svg aria-hidden="true"><use href="#i-t-why"/></svg><span>ليش <span class="en">ICF</span></span></a>
+      <a href="#standards" data-view="standards"><svg aria-hidden="true"><use href="#i-t-std"/></svg><span>المعايير</span></a>
+      <a href="#us" data-view="us"><svg aria-hidden="true"><use href="#i-t-us"/></svg><span>الشركة</span></a>
+    </nav>
+    <a class="btn btn-marble call" href="tel:+9647752222552" aria-label="اتصل 0775 222 2552">
+      <svg aria-hidden="true"><use href="#i-phone"/></svg>
+      <span class="ltr">0775 222 2552</span>
+    </a>
+
+  </div>
+</header>
+
+<main>
+
+<div class="view" data-view="home" aria-label="الرئيسية">
+<!-- ========== Hero: the street and the serdab ========== -->
+<section class="hero" id="home" data-t="46" data-name="الشارع">
+  <div class="marble" aria-hidden="true"></div>
+  <div class="wrap below">
+    <div class="pitch">
+      <h1><span class="up carve">خلي بيتك</span> <span class="down carve rake">كله سرداب</span></h1>
+
+      <!-- outside on the street → inside the house. Inside is the temperature the split holds; the amperes are the
+           calculator's own model (walls only, 150 m², one floor, ICF against block). Summer and winter text is in the script. -->
+      <div class="season" id="season">
+        <div class="sw" role="group" aria-label="الفصل">
+          <button type="button" data-s="sum" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sun"/></svg>صيف</button>
+          <button type="button" data-s="win" aria-pressed="false"><svg aria-hidden="true"><use href="#i-snow"/></svg>شتا</button>
+        </div>
+        <div class="io" aria-live="polite">
+          <p class="io-c io-out"><small data-season="outl">برّا بالشارع، الظهر</small><b data-season="out">٤٦°</b></p>
+          <span class="io-ar" aria-hidden="true">←</span>
+          <p class="io-c io-in"><small>جوّا بيتك</small><b data-season="in">٢٤°</b></p>
+        </div>
+        <p class="io-note" data-season="note">حتى تخلّي بيتك <span class="ltr">٢٤°</span> بالسبلت، بيت الـ&nbsp;<span class="en">ICF</span> يسحب تقريباً <b>٣</b> أمبير أقل من بيت البلوك (طابق ١٥٠&nbsp;م²).</p>
+        <div class="vs">
+          <p class="vs-q" data-season="q">كم أمبير يسحب السبلت بالتبريد، حسب نوع الجدار؟</p>
+          <ul>
+            <li data-w="brick"><span>الطابوق</span><span class="vs-b"><i style="--w:100%"></i></span><b>٦٫٦</b></li>
+            <li data-w="block"><span>البلوك</span><span class="vs-b"><i style="--w:71.2%"></i></span><b>٤٫٧</b></li>
+            <li data-w="red"><span>البلوك الأحمر</span><span class="vs-b"><i style="--w:71.2%"></i></span><b>٤٫٧</b></li>
+            <li data-w="thermo"><span>الثرمستون</span><span class="vs-b"><i style="--w:57.6%"></i></span><b>٣٫٨</b></li>
+            <li data-w="foam"><span>البلوك ويه فلين</span><span class="vs-b"><i style="--w:30.3%"></i></span><b>٢</b></li>
+            <li data-w="icf" class="is-icf"><span>الـ&nbsp;<span class="en">ICF</span></span><span class="vs-b"><i style="--w:22.7%"></i></span><b>١٫٥</b></li>
+          </ul>
+          <p class="vs-foot">هذا الحساب للجدران بس. ببيت الثرمستون والبلوك ويه فلين، الدنكة والجسور والسطح تبقى بلا عزل. ودرجات الحرارة (برّا بالموصل، وجوّا البيت) مأخوذة من مدونة العزل الحراري اللي أصدرها مجلس البناء العراقي.</p>
+        </div>      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-slate" href="#calc">احسب بيتك</a>
+        <a class="btn btn-ghost" href="#quote">اطلب سعر</a>
+      </div>
+      <p class="lead">نبني بيتك بجدران من فلين وكونكريت مسلّح وفلين، وسطح معزول بالفلين.</p>
+    </div>
+
+    <figure class="niche" id="block">
+      <div class="niche-in">
+        <div class="stage" id="stage" role="img" aria-label="قطعة ICF ثلاثية الأبعاد: لوحين فلين مربوطين بربط فلين">
+          <picture class="poster"><source type="image/webp" srcset="assets/block-3d.webp"><img src="assets/block-3d.png" width="1040" height="800" alt="" fetchpriority="high" decoding="async"></picture>
+          <div class="hint">اسحب حتى تلفّ القطعة</div>
+        </div>
+      </div>
+      <figcaption class="sill">
+        <div class="modes">
+          <button type="button" data-mode="block" class="on" aria-pressed="true" data-cap="قطعة وحدة: طول ١٢٠&nbsp;سم، ارتفاع ٣٠&nbsp;سم، وسمك ٢٠&nbsp;سم. الأسنان اللي فوق تتعشّق ويه القطعة اللي فوقها، والتخديد يمسّك اللبخ.">القطعة</button>
+          <button type="button" data-mode="bridges" aria-pressed="false" data-cap="اللوحين مربوطين بربط فلين كل ٢٠&nbsp;سم — ٦&nbsp;ربطات بالقطعة، وكلها فلين.">الربط فلين</button>
+          <button type="button" data-mode="rebar" aria-pressed="false" data-cap="الشيش الأفقي ينحط على سروج الربط، والعمودي ينزل بين الربطات.">الشيش</button>
+          <button type="button" data-mode="pour" aria-pressed="false" data-cap="وبعدين الصبّة بالنص: فلين ٥ + صبّة ١٠ + فلين ٥ = جدار ٢٠&nbsp;سم.">الصبّة</button>
+        </div>
+        <p class="mode-cap" id="modeCap">قطعة وحدة: طول ١٢٠&nbsp;سم، ارتفاع ٣٠&nbsp;سم، وسمك ٢٠&nbsp;سم. الأسنان اللي فوق تتعشّق ويه القطعة اللي فوقها، والتخديد يمسّك اللبخ.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+
+<div class="view" data-view="compare" aria-label="قارن" hidden>
+<!-- ========== Where the heat gets in ========== -->
+<section class="sec wall" id="wall" data-t="44" data-name="الجدار">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve">الحر يدخل البيت من كل&nbsp;جهة… والـ&nbsp;<span class="en">ICF</span> يسدّها كلها</h2>
+      <p>بالبيت العادي الحر يعبر من السطح، ومن الدنكة والجسور، ومن الجدار نفسه. بالـ&nbsp;<span class="en">ICF</span> الفلين يلفّ البيت من برّا: الجدران والسطح، بلا ثغرة.</p>
+    </div>
+
+    <!-- the house on the right follows the wall picked here (and in the calculator): its material, whether it stands on
+         columns (block walls carry the roof themselves; red block, brick, thermostone and block-foam-block need columns),
+         and how much heat its wall lets through. Without the script the picker is hidden and the block house shows. -->
+    <fieldset class="field wall-pick">
+      <legend>قارن ويه</legend>
+      <div class="seg">
+        <label><input type="radio" name="wallv" value="block" checked><span>البلوك</span></label>
+        <label><input type="radio" name="wallv" value="red"><span>البلوك الأحمر</span></label>
+        <label><input type="radio" name="wallv" value="brick"><span>الطابوق</span></label>
+        <label><input type="radio" name="wallv" value="thermo"><span>الثرمستون</span></label>
+        <label><input type="radio" name="wallv" value="foam"><span>البلوك ويه فلين</span></label>
+      </div>
+    </fieldset>
+
+    <!-- one drawing cut into three SVGs. With motion allowed and the drawing still below the fold, the script arms it:
+         heat draws in along every way the chosen house has (roof, columns if any, wall) and spreads inside, then the same
+         heat stops dead at the ICF foam. Without the script, or with reduced motion, this markup is the finished drawing. -->
+    <figure class="houses" data-kind="block" role="img" aria-label="مقارنة: بيت بلوك يدخله الحر من السطح والجدار، وبيت ICF مغلّف بالفلين من كل جهة">
+      <svg class="sun" viewBox="440 0 120 120" aria-hidden="true"><g transform="translate(500 60)"><circle r="26" fill="#ffc65a"/><g stroke="#ff8a2e" stroke-width="4" stroke-linecap="round"><path d="M0-38v-10M0 38v10M-38 0h-10M38 0h10M-27-27l-7-7M27 27l7 7M-27 27l-7 7M27-27l7-7"/></g></g></svg>
+
+      <svg class="house h-block" viewBox="560 90 460 370" aria-hidden="true" font-family="Readex Pro, Tahoma, sans-serif">
+        <defs>
+          <pattern id="blk-b" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#c7cdd2"/><rect x="5" y="5" width="12" height="10" rx="2" fill="#9ea7af"/><rect x="23" y="5" width="12" height="10" rx="2" fill="#9ea7af"/><path d="M0 19.5h40M39.5 0v20" stroke="#8b949c" stroke-width="1"/></pattern>
+          <pattern id="red-b" width="36" height="18" patternUnits="userSpaceOnUse"><rect width="36" height="18" fill="#b46a51"/><rect x="4" y="5" width="7" height="8" rx="1.5" fill="#8a4a36"/><rect x="14.5" y="5" width="7" height="8" rx="1.5" fill="#8a4a36"/><rect x="25" y="5" width="7" height="8" rx="1.5" fill="#8a4a36"/><path d="M0 17.5h36M35.5 0v18" stroke="#93533e" stroke-width="1"/></pattern>
+          <pattern id="brk-b" width="48" height="20" patternUnits="userSpaceOnUse"><rect width="48" height="20" fill="#c9ab96"/><rect x="0" y="0" width="23" height="9" fill="#a8684e"/><rect x="24" y="0" width="23" height="9" fill="#a26249"/><rect x="-12" y="10" width="23" height="9" fill="#a26249"/><rect x="12" y="10" width="23" height="9" fill="#a8684e"/><rect x="36" y="10" width="23" height="9" fill="#a26249"/></pattern>
+          <pattern id="thr-b" width="60" height="40" patternUnits="userSpaceOnUse"><rect width="60" height="40" fill="#ded8cc"/><path d="M0 19.5h60M0 39.5h60M59.5 0v20M29.5 20v20" stroke="#bdb4a4" stroke-width="1"/><circle cx="14" cy="8" r=".9" fill="#c9c1b2"/><circle cx="41" cy="30" r=".9" fill="#c9c1b2"/></pattern>
+          <marker id="ar-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#e8480f"/></marker>
+          <marker id="arc-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ff8a2e"/></marker>
+        </defs>
+        <path d="M560 410h460" stroke="#5b4a3b" stroke-width="6"/>
+        <!-- the wall material: block (also the face of block-foam-block, whose foam sits inside the wall), red block, brick, thermostone -->
+        <rect class="wf wf-block" x="574" y="196" width="372" height="214" fill="url(#blk-b)"/>
+        <rect class="wf wf-red" x="574" y="196" width="372" height="214" fill="url(#red-b)"/>
+        <rect class="wf wf-brick" x="574" y="196" width="372" height="214" fill="url(#brk-b)"/>
+        <rect class="wf wf-thermo" x="574" y="196" width="372" height="214" fill="url(#thr-b)"/>
+        <!-- the heat that got in: warm rooms, under the strokes (one open room without columns, two between columns) -->
+        <rect class="h-room r-open" x="590" y="206" width="340" height="204" fill="#ffb065" opacity=".16"/>
+        <rect class="h-room r-frame" x="598" y="210" width="150" height="200" fill="#ffb065" opacity=".16"/>
+        <rect class="h-room r-frame" x="772" y="210" width="150" height="200" fill="#ffb065" opacity=".16"/>
+        <rect x="574" y="176" width="372" height="24" fill="#7d868e"/>
+        <!-- the concrete frame: columns and the beam under the roof -->
+        <g class="frame">
+          <rect x="574" y="196" width="24" height="214" fill="#7d868e"/>
+          <rect x="748" y="196" width="24" height="214" fill="#7d868e"/>
+          <rect x="922" y="196" width="24" height="214" fill="#7d868e"/>
+          <rect x="574" y="196" width="372" height="14" fill="#8b949c"/>
+        </g>
+        <!-- heat through the roof (السطح) and the column (الدنكة) -->
+        <g stroke="#e8480f" stroke-width="7" stroke-linecap="round" marker-end="url(#ar-b)">
+          <path class="hs h-roof" pathLength="1" style="--d:520ms;--t:0ms" d="M650 112v84"/>
+          <path class="hs h-roof" pathLength="1" style="--d:520ms;--t:80ms" d="M760 104v92"/>
+          <path class="hs h-roof" pathLength="1" style="--d:520ms;--t:160ms" d="M870 112v84"/>
+          <path class="hs h-col" pathLength="1" style="--d:400ms;--t:480ms" d="M995 300h-64"/>
+        </g>
+        <!-- and through the wall itself (الجدار): the stroke thins with the wall's U-value; without columns a third wall stroke takes the column's place -->
+        <g class="wall-heat" stroke="#ff8a2e" stroke-width="5" stroke-linecap="round" marker-end="url(#arc-b)" opacity=".9">
+          <path class="hs h-wall" pathLength="1" style="--d:360ms;--t:820ms" d="M995 250h-58"/>
+          <path class="hs h-wall h-wall3" pathLength="1" style="--d:360ms;--t:480ms" d="M995 305h-58"/>
+          <path class="hs h-wall" pathLength="1" style="--d:360ms;--t:900ms" d="M995 360h-58"/>
+        </g>
+        <!-- inside, room by room -->
+        <g stroke="#e8480f" stroke-width="5" stroke-linecap="round" opacity=".75">
+          <path class="hs h-in" pathLength="1" style="--d:260ms;--t:1180ms" d="M650 220v40"/>
+          <path class="hs h-in" pathLength="1" style="--d:260ms;--t:1250ms" d="M760 220v40"/>
+          <path class="hs h-in" pathLength="1" style="--d:260ms;--t:1320ms" d="M870 220v40"/>
+          <path class="hs h-in" pathLength="1" style="--d:260ms;--t:1390ms" d="M700 290h-50"/>
+          <path class="hs h-in" pathLength="1" style="--d:260ms;--t:1460ms" d="M840 330h-50"/>
+        </g>
+        <g class="caps" font-size="22" font-weight="700" fill="#13295a" text-anchor="middle">
+          <text class="cap cap-block" x="760" y="446">بيت بلوك</text>
+          <text class="cap cap-red" x="760" y="446">بيت بلوك أحمر ودنكة</text>
+          <text class="cap cap-brick" x="760" y="446">بيت طابوق ودنكة</text>
+          <text class="cap cap-thermo" x="760" y="446">بيت ثرمستون ودنكة</text>
+          <text class="cap cap-foam" x="760" y="446">بيت بلوك ويه فلين ودنكة</text>
+        </g>
+        <text class="lbl" x="705" y="150" text-anchor="middle" font-size="15" font-weight="500" fill="#3c4f72">السطح</text>
+        <text class="lbl" x="1016" y="236" text-anchor="start" font-size="15" font-weight="500" fill="#3c4f72">الجدار</text>
+        <text class="lbl lbl-col" x="1016" y="286" text-anchor="start" font-size="15" font-weight="500" fill="#3c4f72">الدنكة</text>
+      </svg>
+
+      <svg class="house h-icf" viewBox="-20 90 460 370" aria-hidden="true" font-family="Readex Pro, Tahoma, sans-serif">
+        <defs>
+          <pattern id="eps-i" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fbfcfd"/><circle cx="2.5" cy="2.5" r="1.1" fill="#e3e9ee"/><circle cx="6.5" cy="6" r=".9" fill="#e7ecf0"/></pattern>
+          <pattern id="rc-i" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#a4adb5"/><circle cx="3" cy="4" r="1.3" fill="#8f99a2"/><circle cx="9" cy="9" r="1" fill="#b6bec5"/></pattern>
+        </defs>
+        <path d="M-20 410h460" stroke="#5b4a3b" stroke-width="6"/>
+        <rect x="70" y="176" width="360" height="234" fill="url(#eps-i)"/>
+        <rect x="84" y="190" width="332" height="220" fill="url(#rc-i)"/>
+        <rect x="98" y="204" width="304" height="206" fill="url(#eps-i)"/>
+        <rect x="112" y="218" width="276" height="192" fill="#e9eef1"/>
+        <path d="M70 176h360v234h-14V190H84v220H70z" fill="none" stroke="#cfd8df" stroke-width="1.5"/>
+        <!-- the same heat, at the same speed, stopping at the foam -->
+        <g stroke="#ff8a2e" stroke-width="5" stroke-linecap="round" opacity=".85">
+          <path class="hs i-roof" pathLength="1" style="--d:270ms;--t:0ms" d="M160 116v46"/>
+          <path class="hs i-roof" pathLength="1" style="--d:320ms;--t:80ms" d="M250 108v54"/>
+          <path class="hs i-roof" pathLength="1" style="--d:270ms;--t:160ms" d="M340 116v46"/>
+          <path class="hs i-wall" pathLength="1" style="--d:270ms;--t:100ms" d="M10 260h46"/>
+          <path class="hs i-wall" pathLength="1" style="--d:270ms;--t:180ms" d="M10 330h46"/>
+        </g>
+        <g fill="#ff8a2e" opacity=".85">
+          <circle class="i-stop" style="--t:270ms" cx="160" cy="168" r="4"/>
+          <circle class="i-stop" style="--t:400ms" cx="250" cy="168" r="4"/>
+          <circle class="i-stop" style="--t:430ms" cx="340" cy="168" r="4"/>
+          <circle class="i-stop" style="--t:370ms" cx="62" cy="260" r="4"/>
+          <circle class="i-stop" style="--t:450ms" cx="62" cy="330" r="4"/>
+        </g>
+        <text x="250" y="320" text-anchor="middle" font-size="40" font-weight="700" fill="#1d6b80" font-family="Reem Kufi, Readex Pro, sans-serif">بارد</text>
+        <text class="cap" x="250" y="446" text-anchor="middle" font-size="22" font-weight="700" fill="#13295a">بيت <tspan font-family="Readex Pro, sans-serif">ICF</tspan>: فلين من كل جهة</text>
+      </svg>
+    </figure>
+
+    <div class="points">
+      <div>
+        <span class="num"><span class="ltr">٥ + ١٠ + ٥</span><small>سم</small></span>
+        <h3 class="carve">الجدار: فلين، كونكريت مسلّح، فلين</h3>
+        <p>سمك ٢٠&nbsp;سم. جدار البلوك المجوّف يدخّل حرارة أكثر منه بحدود ٣ مرات، حسب أرقام مدونة العزل الحراري العراقية.</p>
+      </div>
+      <div>
+        <h3 class="carve">السطح مغطّى بنفس العزل</h3>
+        <p>فلين، وفوقه شيش وصبّة. السطح بالصيف أحر جهة بالبيت، وهنا هو معزول مثل الجدار.</p>
+      </div>
+      <div>
+        <h3 class="carve">الجدار نفسه هو الهيكل</h3>
+        <p>ما يحتاج دنكة ولا جسور كونكريت مكشوفة تنقل الحر لجوّا، فالعزل ما ينقطع بأي مكان.</p>
+      </div>
+    </div>
+
+    <div class="meaning">
+      <b class="carve">عزل <span class="n">١٠٠٪</span> يعني؟</b>
+      <p>يعني الجدران والسطح كلهم مغطّين بالعزل، وما بقى مكان مكشوف يعبر منه الحر. مو معناه إن الحر صفر — معناه إن ماكو ثغرة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Comparison ========== -->
+<section class="sec compare" id="compare" data-t="42" data-name="المقارنة">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve rake">بنينا بكلشي… وكل مرة الحر يلكى طريق</h2>
+      <p>نفس المتر من الجدار، بيوم صيف بالموصل: برّا <span class="ltr">٤٦°</span> وجوّا <span class="ltr">٢٤°</span>، مثل ما تحسب مدونة العزل الحراري العراقية. الرقم يكلك: هذا الجدار يدخّل حر كم مرة أكثر من جدار الـ&nbsp;<span class="en">ICF</span>.</p>
+    </div>
+    <!-- each bar's length is its wall's U-value against the warmest wall's (U ÷ 1.49, the brick), so it reads true with scripts off;
+         every U (ICF too) from the Iraqi Thermal Insulation Code since 2026-12-16 -->
+    <ul class="rank" id="bars">
+      <li class="best"><div class="name"><b class="en">ICF</b><span>الجدران والسطح كلهم معزولين، والجدار نفسه هيكل</span></div><span class="track"><span class="fill" style="--w:22.15"></span></span><span class="val">١ <small>نقيس عليه</small></span></li>
+      <li><div class="name"><b>البلوك ويه فلين</b><span>الجدار قريب، بس الفلين بالجدار بس: الدنكة والجسور والسطح يبقون مكشوفين</span></div><span class="track"><span class="fill" style="--w:29.53"></span></span><span class="val">١٫٣ <small>مرة أكثر</small></span></li>
+      <li><div class="name"><b>الثرمستون</b><span>أبرد شويّة، بس الدنكة والسطح يبقون مكشوفين</span></div><span class="track"><span class="fill" style="--w:57.05"></span></span><span class="val">٢٫٦ <small>مرة أكثر</small></span></li>
+      <li><div class="name"><b>البلوك الأحمر</b><span>تقريباً مثل البلوك الإسمنتي، والحر يفوت من الجدار والسطح</span></div><span class="track"><span class="fill" style="--w:70.47"></span></span><span class="val">٣٫٢ <small>مرات أكثر</small></span></li>
+      <li><div class="name"><b>البلوك</b><span>سريع وسهل، بس البيت يصير تنّور</span></div><span class="track"><span class="fill" style="--w:71.14"></span></span><span class="val">٣٫٢ <small>مرات أكثر</small></span></li>
+      <li><div class="name"><b>الطابوق</b><span>أكثر جدار يدخّل حر، والدنكة والسطح هم مكشوفين</span></div><span class="track"><span class="fill" style="--w:100"></span></span><span class="val">٤٫٥ <small>مرات أكثر</small></span></li>
+    </ul>
+    <div class="bulb">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6a18 18 0 0 0-10 33c2 1.6 3 3.8 3 6.2V48h14v-2.8c0-2.4 1-4.6 3-6.2A18 18 0 0 0 32 6z"/><path d="M25 54h14M27 59h10M26 26l6 8 6-8"/></svg>
+      <p>كل متر جدار بلوك يدخّل حر مثل <b>لمبة ٢٣ واط</b> شغّالة عليه طول الظهر. جدار الـ&nbsp;<span class="en">ICF</span> يدخّل ٧&nbsp;واط بس — مثل لمبة ليد صغيرة.</p>
+    </div>
+    <details class="calcnote">
+      <summary>شلون انحسبت الأرقام؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+      <p style="margin-top:10px">الحر اللي يعبر المتر = فرق الحرارة (٢٢ درجة) × U للجدار، و«كم مرة أكثر» = U الجدار ÷ U جدار الـ&nbsp;<span class="en">ICF</span> (٠٫٣٣). مثلاً البلوك ١٫٠٦ ÷ ٠٫٣٣ = ٣٫٢. هاي للجدار نفسه بس — بالبيت الحقيقي الفرق أكبر، لأن البيوت الثانية عدها دنكة وجسور وسطح مكشوفين.</p>
+      <p>كل الجدران، وجدار الـ&nbsp;<span class="en">ICF</span> ويّاهم، محسوبة بأرقام <a href="https://ibc.moch.gov.iq/books/%d9%85%d8%af%d9%88%d9%86%d8%a9-%d8%a7%d9%84%d8%b9%d8%b2%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a7%d8%b1%d9%8a/" target="_blank" rel="noopener">مدونة العزل الحراري العراقية</a> (م.ب.ع ٥٠١، مجلس البناء العراقي) وبطريقتها، وكلها ملبوخة: جص ٢ سم من جوّا وسمنت ٢ سم من برّا. والحرارة من نفس المدونة: صيف الموصل ٤٦° برّا، والبيت ٢٤° جوّا. والمدونة تشترط الجدار الخارجي ما يزيد على ٠٫٨.</p>
+      <table class="rtable">
+        <thead><tr><th>الجدار</th><th>U (واط/م²·كلفن)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="en">ICF</span> (فلين ٥ + كونكريت ١٠ + فلين ٥ سم)، والفلين بأعلى رقم بالمدونة (٠٫٠٣٧)</td><td>٠٫٣٣</td></tr>
+          <tr><td>بلوك ويه فلين: أقرب حساب هو بلوك مجوّف ٢٠ سم ويه فلين ٥ سم (جدار البلوك والفلين والبلوك اللي بحدود ٢٥ سم يقرب لهذا الرقم، حسب سمك الفلين اللي بالنص)</td><td>٠٫٤٤</td></tr>
+          <tr><td>ثرمستون ٢٠ سم</td><td>٠٫٨٥</td></tr>
+          <tr><td>بلوك أحمر (طابوق طيني مثقّب) ٢٤ سم</td><td>١٫٠٥</td></tr>
+          <tr><td>بلوك كونكريت مجوّف ٢٠ سم</td><td>١٫٠٦</td></tr>
+          <tr><td>طابوق صلد ٢٤ سم — جدول المدونة الجاهز</td><td>١٫٤٩</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>
+</div>
+
+<div class="view" data-view="calc" aria-label="الحاسبة" hidden>
+<!-- ========== Calculator ========== -->
+<section class="sec calc" id="calc" data-t="38" data-name="الحاسبة">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve rake">احسب الحر اللي يدخل بيتك… وكم أمبير توفّر</h2>
+      <p>بمثال الوكالة الدولية للطاقة لبيت عراقي (أرقام ٢٠١٨)، حوالي ثلاث أرباع الكهرباء تروح للتبريد بالصيف، والمولدة تاكل أكثر من ٩٠٪ من فلوس الكهرباء. غيّر المساحة والحرارة ونوع الجدار، وشوف الحر وهو يعبر الجدار قدامك.</p>
+    </div>
+
+    <div class="calc-grid">
+      <form class="controls" id="fullCalc" onsubmit="return false" autocomplete="off">
+        <div class="field">
+          <span id="areaLbl">مساحة الطابق</span>
+          <div class="row">
+            <input type="range" id="area" min="80" max="400" step="10" value="150" aria-labelledby="areaLbl" data-bind="area">
+            <output for="area" data-out="area">١٥٠ م²</output>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>عدد الطوابق</legend>
+          <div class="seg">
+            <label><input type="radio" name="floors" value="1" checked><span>طابق واحد</span></label>
+            <label><input type="radio" name="floors" value="2"><span>طابقين</span></label>
+            <label><input type="radio" name="floors" value="3"><span>٣ طوابق</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <span id="toutLbl">الحرارة برّا</span>
+          <div class="row">
+            <input type="range" id="tout" min="38" max="50" step="1" value="46" aria-labelledby="toutLbl" data-bind="tout">
+            <output for="tout" data-out="tout">٤٦°</output>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>قارن ويه</legend>
+          <div class="seg seg-wall">
+            <label><input type="radio" name="wall" value="block" checked><span>البلوك</span></label>
+            <label><input type="radio" name="wall" value="red"><span>البلوك الأحمر</span></label>
+            <label><input type="radio" name="wall" value="brick"><span>الطابوق</span></label>
+            <label><input type="radio" name="wall" value="thermo"><span>الثرمستون</span></label>
+            <label><input type="radio" name="wall" value="foam"><span>البلوك ويه فلين</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div>
+        <div class="walls2">
+          <div class="side other">
+            <canvas id="cvOther" aria-hidden="true"></canvas>
+            <div class="lab">
+              <h3 data-out="otherName">بيت البلوك</h3>
+              <p class="kw"><span data-out="ampsOther">٤٫٧</span><small>أمبير من المولدة</small></p>
+              <ul><li data-out="acOther">يعني سبلت طن واحد شغّال طول الظهر</li></ul>
+            </div>
+          </div>
+          <div class="side icf">
+            <canvas id="cvIcf" aria-hidden="true"></canvas>
+            <div class="lab">
+              <h3>بيت <span class="en">ICF</span></h3>
+              <p class="kw"><span data-out="ampsIcf">١٫٥</span><small>أمبير من المولدة</small></p>
+              <ul><li data-out="acIcf">يعني أقل من سبلت طن واحد</li></ul>
+            </div>
+          </div>
+        </div>
+        <p class="walls-cap">بس للحر اللي يدخل من الجدران</p>
+        <div class="verdict">
+          <div class="verdict-txt">
+            <p>توفّر <b data-out="amps">٣٫٢</b> أمبير من اشتراك المولدة</p>
+            <p class="money">يعني الحر اللي يدخل من الجدران أقل بـ<b class="n" data-out="pct">٦٩٪</b></p>
+            <p class="money wall-note" data-out="wallNote" hidden></p>
+            <div class="price">
+              <label for="ampPrice">كم سعر الأمبير عندكم بالشهر؟</label>
+              <input id="ampPrice" type="text" inputmode="numeric" placeholder="بالدينار" aria-describedby="moneyOut">
+            </div>
+            <p class="money" id="moneyOut" data-out="money" aria-live="polite">اكتب السعر وشوف كم توفّر بالدينار.</p>
+            <p class="money cost">وكم كلفة البناء؟ تختلف حسب المساحة والتصميم. <a href="https://wa.me/9647752222552?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%A8%D9%86%D8%A7%D8%A1%20%D8%A8%D9%8A%D8%AA%20ICF.%20%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20%D8%A3%D8%B1%D8%B6%D9%8A%3A%20" target="_blank" rel="noopener">دزّلنا مساحة أرضك</a> وننطيك عرض سعر مفصّل.</p>
+          </div>
+          <a class="btn btn-slate wa-link" href="https://wa.me/9647752222552" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>
+            دزّ النتيجة واتساب
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <details class="how">
+      <summary>شلون انحسبت؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+      <ul>
+        <li>الأمبيرات هي اللي يسحبها السبلت حتى يطلّع الحر اللي يدخل من الجدران بس، بأحر ساعة. السطح بالبيت العادي يدخّل حر أكثر بعد، والشبابيك والناس والأجهزة تزيد على البيتين بنفس المقدار.</li>
+        <li>اشتراك المولدة تاخذه على قد أعلى أمبيرات يحتاجها بيتك، وهاي تكون بأحر ساعة. فالأمبيرات اللي توفرها هنا تنقص من الاشتراك بأشهر الحر.</li>
+        <li>للمهندسين: الحر اللي يعبر الجدران <b data-out="kwOther">٣٫١</b> كيلوواط ب<span data-out="otherName">بيت البلوك</span>، و<b data-out="kwIcf">١</b> كيلوواط ببيت الـ&nbsp;<span class="en">ICF</span>. كل طن تبريد = ٣٫٥ كيلوواط.</li>
+        <li>البيت مربع، ارتفاع الطابق ٣٫٢ م، و١٥٪ من الجدران شبابيك وأبواب. جوّا البيت <span class="ltr">٢٤°</span> (حرارة البيوت بالصيف بمدونة العزل الحراري العراقية، وحرارة الموصل بالصيف بنفس المدونة ٤٦°)، وما حسبنا الشمس اللي تضرب الجدار.</li>
+        <li>U يعني كم حرارة تعبر المتر المربع من الجدار لكل درجة فرق. كل الجدران ملبوخة جص من جوّا وسمنت من برّا ومحسوبة بأرقام <a href="https://ibc.moch.gov.iq/books/%d9%85%d8%af%d9%88%d9%86%d8%a9-%d8%a7%d9%84%d8%b9%d8%b2%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a7%d8%b1%d9%8a/" target="_blank" rel="noopener">مدونة العزل الحراري العراقية</a> (م.ب.ع ٥٠١): بلوك مجوّف ٢٠ سم ١٫٠٦، طابوق صلد ٢٤ سم ١٫٤٩، بلوك أحمر (طابوق طيني مثقّب) ٢٤ سم ١٫٠٥، ثرمستون ٢٠ سم ٠٫٨٥، بلوك ويه فلين ٥ سم ٠٫٤٤، وجدار <span class="en">ICF</span> ٥+١٠+٥ ٠٫٣٣ (الفلين بأعلى رقم بالمدونة ٠٫٠٣٧). المدونة تشترط الجدار الخارجي ما يزيد على ٠٫٨.</li>
+        <li>السبلت يطلع ٣ وحدات برودة لكل وحدة كهرباء، والأمبير على ٢٢٠ فولت.</li>
+        <li>الأرقام تقريبية حتى تقارن بين البيتين، مو فاتورة.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+</div>
+
+<div class="view" data-view="why" aria-label="ليش ICF" hidden>
+<!-- ========== Strength: the step down into the serdab ========== -->
+<div class="course" aria-hidden="true"></div>
+<section class="sec dark strength" id="strength" data-t="34" data-name="القوة">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve rake">الجدار نفسه هيكل… وقوته كونكريت مسلّح</h2>
+      <p>الفلين قالب وعازل، والقوة من الكونكريت والشيش اللي بالنص. هاي فحوصات ودراسات منشورة على جدران <span class="en">ICF</span> بالعالم:</p>
+    </div>
+    <div class="lead-fact">
+      <p class="big rake">١٥٦<small>كم بالساعة</small></p>
+      <div>
+        <h3>خشبة <span class="n">٦٫٨</span> كيلو ضربت الجدار… وما صار بالكونكريت ولا شق</h3>
+        <p>بمركز أبحاث الرياح بجامعة تكساس تك، رموا خشبة ٦٫٨ كيلو بسرعة ١٥٦&nbsp;كم&nbsp;بالساعة على جدار <span class="en">ICF</span> كونكريته ١٠&nbsp;سم — نفس سمك كونكريتنا. عبرت الفلين ووقفت عند الكونكريت، وما سوّت بيه ولا شق. بنفس سلسلة الفحوصات، كل جدران الخشب والحديد انثقبت.</p>
+        <cite><a href="https://www.depts.ttu.edu/nwi/research/DebrisImpact/Reports/TTU_Final_NIST_Report_numbered.pdf" target="_blank" rel="noopener">تقرير جامعة تكساس تك</a> · فحص واحد على جدار مسطّح، مو شهادة</cite>
+      </div>
+    </div>
+    <ul class="inscr">
+      <li>
+        <b>٤٤<small>طن</small></b>
+        <div>
+          <h3>حمل مسموح بكل متر من طول الجدار</h3>
+          <details class="fold" open><summary>التفاصيل والمصدر<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>منتج <span class="en">ICF</span> لشركة ثانية، مفحوص بكونكريت ٩٦ ملم، شهادته تسمحله يشيل لحد ٤٤ طن بكل متر من طوله بارتفاع ٣ متر.</p>
+          <cite><a href="https://www.floridabuilding.org/upload/PR_Certificate/FL10431_R2_C_CAC_SDReport_180731135059.pdf" target="_blank" rel="noopener">شهادة Intertek للمنتج المفحوص</a></cite>
+          </details>
+        </div>
+      </li>
+      <li>
+        <b>١٠<small>سم</small></b>
+        <div>
+          <h3>سمك ضمن الحد اللي يقبله الكود الأمريكي</h3>
+          <details class="fold" open><summary>التفاصيل والمصدر<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>كود البيوت الأمريكي يقبل جدار كونكريت مسلّح سمكه ١٠ سم يشيل بيت لحد طابقين، بشروطه. هذا كود أمريكي، وبالعراق مهندسنا يصمم هيكل كل بيت حسب أحماله.</p>
+          <cite><a href="https://gocodebook.com/library/us/ca/ca-residential-code/chapter-6-wall-construction/section-r608-exterior-concrete-wall-construction" target="_blank" rel="noopener">المادة R608 من الكود الأمريكي، بنسخة كاليفورنيا</a></cite>
+          </details>
+        </div>
+      </li>
+      <li>
+        <b>١٦٠<small>كم بالساعة</small></b>
+        <div>
+          <h3>دليل الملاجئ الأمريكي وشظايا الأعاصير</h3>
+          <details class="fold" open><summary>التفاصيل والمصدر<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>دليل FEMA يعتبر جدار <span class="en">ICF</span> بكونكريت متجانس ٤ إنج (حوالي ١٠ سم)، وحديد كل ٣٠ سم بالاتجاهين، وصبّة بلا فراغات، يصد خشبة ٦٫٨ كيلو جاية بسرعة ١٦٠&nbsp;كم&nbsp;بالساعة. هذا دليل تصميم، مو شهادة لجدارنا.</p>
+          <cite><a href="https://www.fema.gov/sites/default/files/documents/fema_rsl_fema-p-361-safe-rooms-for-tornadoes-and-hurricanes_042025.pdf" target="_blank" rel="noopener">FEMA P‑361</a></cite>
+          </details>
+        </div>
+      </li>
+      <li>
+        <b>١٠<small>أيام</small></b>
+        <div>
+          <h3>وترجع البناية للسكن بعد زلزال قوي</h3>
+          <details class="fold" open><summary>التفاصيل والمصدر<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>بمحاكاة زلزال لوس أنجلوس لبناية ٤ طوابق، بناية الـ&nbsp;<span class="en">ICF</span> رجعت للاستخدام بحوالي ١٠&nbsp;أيام، وبنايات الخشب بـ٦ إلى ٩ أشهر. دراسة نمذجة، وجدرانها أسمك من جدارنا.</p>
+          <cite><a href="https://www.nrmca.org/wp-content/uploads/2022/06/Earthquake_Performance_Comparison_Multifamily_Multistory_Apartment_Building.pdf" target="_blank" rel="noopener">دراسة NRMCA</a></cite>
+          </details>
+        </div>
+      </li>
+    </ul>
+    <p class="note-pale">الكونكريت لازم ينصب متجانس وينهز زين بكل صبّة، وهذا اللي نسويه.</p>
+  </div>
+</section>
+
+<!-- ========== Fire, sound, damp ========== -->
+<section class="sec dark fire" id="fire" data-t="31" data-name="الحريق والصوت">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve rake">نار، صوت، رطوبة… والجدار ثابت</h2>
+      <p>الكونكريت ما يحترق، والفلين مغطّى باللبخ من الجهتين. وهاي أرقام فحوصات منشورة:</p>
+    </div>
+    <div class="lead-fact">
+      <p class="big rake">ساعتين<small>بفحص النار الرسمي</small></p>
+      <div>
+        <h3>جدران <span class="en">ICF</span> بكونكريت حوالي <span class="n">١٠</span>&nbsp;سم تحمّلت ساعتين بالفرن</h3>
+        <p>بفحص ASTM E119: بعد ساعتين نار، الجدار بعده شايل، والنار ما عبرت، والوجه اللي جوّا ما سخن فوق الحد المسموح. هاي تقييمات منتجات ثانية مفحوصة ويه بورد جبس من جوّا، مو جدارنا.</p>
+        <cite><a href="https://www.floridabuilding.org/upload/PR_Certificate/FL10431_R2_C_CAC_SDReport_180731135059.pdf" target="_blank" rel="noopener">Intertek</a> · <a href="https://fr.nudura.com/media/Nudura/ICF/ICF%20Education/Pre-Design%20Criteria/nudura_fire_resistance_listing-_canada.pdf" target="_blank" rel="noopener">ULC W012</a> · <a href="https://qai.org/wp-content/uploads/2015/09/B1031-1-1.pdf" target="_blank" rel="noopener">QAI</a></cite>
+      </div>
+    </div>
+    <ul class="inscr">
+      <li class="own">
+        <b>فلين<small>معالج</small></b>
+        <div>
+          <h3>الفلين اللي نشتغل بيه معالج ضد الحشرات وضد الاحتراق</h3>
+          <details class="fold" open><summary>التفاصيل<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>فلين قطع الـ&nbsp;<span class="en">ICF</span> اللي نبني بيها بيه مواد مضادة للحشرات، ومواد معالجة ضد الاحتراق. وفوقها، الفلين يتغطى باللبخ من الجهتين.</p>
+          <cite>عن المادة اللي نستخدمها بجدراننا</cite>
+          </details>
+        </div>
+      </li>
+      <li>
+        <b>STC ٥٠<small>تقريباً</small></b>
+        <div>
+          <h3>الحجي العالي بالزور ينسمع من وراه</h3>
+          <details class="fold" open><summary>التفاصيل والمصدر<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>جدار <span class="en">ICF</span> بكونكريت ١٠ سم، مكسي ببورد جبس من الجهتين، تقييمه بالمختبر STC من ٤٨&nbsp;إلى&nbsp;٥١. بالبناء الحقيقي الرقم عادةً ينزل ١ إلى ٥ نقاط. والشبابيك أضعف نقطة، فننصح بزجاج مزدوج.</p>
+          <cite><a href="https://www.nrmca.org/wp-content/uploads/2022/07/Compilation_of_Acoustic_Information_for_Concrete_Construction.pdf" target="_blank" rel="noopener">NRMCA</a> · <a href="https://publications.gc.ca/collections/collection_2008/cmhc-schl/nh18-30/NH18-30-2-2005E.pdf" target="_blank" rel="noopener">CMHC</a></cite>
+          </details>
+        </div>
+      </li>
+      <li>
+        <b>+٦٠<small>سنة</small></b>
+        <div>
+          <h3>عمر قوالب الفلين</h3>
+          <details class="fold" open><summary>التفاصيل والمصدر<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>هيئة BBA البريطانية المستقلة قيّمت عمر قوالب فلين <span class="en">ICF</span> (لمنتج بريطاني) بأكثر من ٦٠&nbsp;سنة، بشرط يبقى محمي باللبخ.</p>
+          <cite><a href="https://bewi.com/wp-content/uploads/2023/11/BBA-certificate-20-5808-Thermomur-ICF.pdf" target="_blank" rel="noopener">شهادة BBA</a></cite>
+          </details>
+        </div>
+      </li>
+      <li>
+        <b>٢٤<small>سنة</small></b>
+        <div>
+          <h3>فلين مدفون بالأرض وما تلف</h3>
+          <details class="fold" open><summary>التفاصيل والمصدر<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>بالنرويج طلّعوا بلوكات فلين من تحت الطرق بعد ٢٤ سنة، وقوتها ما نقصت.</p>
+          <cite><a href="https://my.civil.utah.edu/~bartlett/Geofoam/48a%20-%2040%20years%20of%20experience%20final%202011-05-26.pdf" target="_blank" rel="noopener">هيئة الطرق النرويجية</a></cite>
+          </details>
+        </div>
+      </li>
+      <li>
+        <b>٢٨<small>يوم</small></b>
+        <div>
+          <h3>والعفن ما طلع على الفلين</h3>
+          <details class="fold" open><summary>التفاصيل والمصدر<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>بفحص ASTM C1338، خمس أنواع عفن ما طلعت على الفلين طول ٢٨ يوم. والأرضة ما تاكل الكونكريت.</p>
+          <cite><a href="https://static1.squarespace.com/static/62e5bccd5d8f2e718d48d121/t/63c5d745e5ae1159e8e9fe5f/1673910086164/EPS+Mold+Resistance.pdf" target="_blank" rel="noopener">فحص SGS</a></cite>
+          </details>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== Steps ========== -->
+<section class="sec dark steps-sec" id="steps" data-t="26" data-name="شلون نبني">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve rake">خمس خطوات… ويصير بيتك سرداب</h2>
+    </div>
+    <ol class="stairs">
+      <li style="--i:0"><div><b>نركّب البلوك</b><span>بلوك الفلين ينركّب على الأساس مثل الطابوق، والأسنان تتعشّق.</span></div></li>
+      <li style="--i:1"><div><b>نحط الشيش</b><span>حديد التسليح ينحط على ربط الفلين جوّا القوالب.</span></div></li>
+      <li style="--i:2"><div><b>نصب الجدران</b><span>الكونكريت ينصب بالنص ويصير هو هيكل البيت.</span></div></li>
+      <li style="--i:3"><div><b>نفرش فلين السطح</b><span>طبقة عزل للسطح كامل.</span></div></li>
+      <li style="--i:4"><div><b>شيش وصبّة للسطح</b><span>ويتسكّر البيت بالعزل من كل جهة.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== Reels ========== -->
+<section class="sec dark reels" id="reels" data-t="25" data-name="الريلات">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve rake">شوف بعينك</h2>
+      <p>ريلاتنا عن الـ&nbsp;<span class="en">ICF</span>: من تاريخ البناء بالموصل، لتجربة ليلة شتا، للبلوك اللي يحچي.</p>
+      <div class="follow">
+        <a href="https://www.instagram.com/icf_blocks_iraq/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span>حساب الـ&nbsp;<span class="en">ICF</span></span><bdi class="en">@icf_blocks_iraq</bdi></a>
+        <a href="https://www.facebook.com/ICF.IRAQ/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15.6 7.6h-1.9a2.2 2.2 0 0 0-2.2 2.2V21M9 13h6"/></svg><span>فيسبوك الـ&nbsp;<span class="en">ICF</span></span><bdi class="en">ICF.IRAQ</bdi></a>
+        <a href="https://www.instagram.com/aswaar_al_mosul/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><span>حساب الشركة</span><bdi class="en">@aswaar_al_mosul</bdi></a>
+        <a href="https://www.facebook.com/aswaar.mosul" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15.6 7.6h-1.9a2.2 2.2 0 0 0-2.2 2.2V21M9 13h6"/></svg><span>فيسبوك الشركة</span><bdi class="en">aswaar.mosul</bdi></a>
+      </div>
+    </div>
+    <div class="reel-row">
+      <article class="reel">
+        <div class="arch">
+          <video preload="none" playsinline controls data-poster="assets/reels/reel-1-history.jpg"><source src="assets/reels/reel-1-history.mp4" type="video/mp4"></video>
+          <button class="play" type="button" aria-label="شغّل: من الطين للـ ICF"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+        </div>
+        <h3>من الطين للـ&nbsp;<span class="en">ICF</span></h3>
+        <p>ليش كل البيوت القديمة تسخن، وشلون الـ&nbsp;<span class="en">ICF</span> يسكّر على الحر.</p>
+        <a class="ig" data-ig="history" href="https://www.instagram.com/reel/DfDGLjOO9_X/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>شوفه بالانستا</a>
+      </article>
+      <article class="reel">
+        <div class="arch">
+          <video preload="none" playsinline controls data-poster="assets/reels/reel-2-winter.jpg"><source src="assets/reels/reel-2-winter.mp4" type="video/mp4"></video>
+          <button class="play" type="button" aria-label="شغّل: تجربة ليلة شتا"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+        </div>
+        <h3>تجربة ليلة شتا</h3>
+        <p>تمثيل بالرسوم: طفّينا الصوبة بأربع بيوت… الصبح واحد بس بقى دافي.</p>
+        <a class="ig" data-ig="winter" href="https://www.instagram.com/reel/DfFuRylua5V/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>شوفه بالانستا</a>
+      </article>
+      <article class="reel">
+        <div class="arch">
+          <video preload="none" playsinline controls data-poster="assets/reels/reel-3-block.jpg"><source src="assets/reels/reel-3-block.mp4" type="video/mp4"></video>
+          <button class="play" type="button" aria-label="شغّل: البلوك يحچي"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+        </div>
+        <h3>البلوك يحچي</h3>
+        <p>البلوك التعبان يسأل الـ&nbsp;<span class="en">ICF</span>: وين الدنكة مالتك؟</p>
+        <a class="ig" data-ig="block" href="https://www.instagram.com/reel/DfKxs1tOz2g/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>شوفه بالانستا</a>
+      </article>
+    </div>
+
+    <!-- the engineer's own explainer reels: posters are local, the reel itself loads from Instagram only on tap -->
+    <div class="explain">
+      <div class="explain-head">
+        <div>
+          <h3>المهندس ليث العبيدي يشرح</h3>
+          <p>فيديوهات قصيرة من الموقع والمكتب. دوس على أي واحد ويشتغل من إنستغرام.</p>
+        </div>
+        <div class="ex-nav">
+          <button type="button" data-dir="-1" aria-label="الفيديوهات اللي قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" data-dir="1" aria-label="الفيديوهات اللي بعد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        </div>
+      </div>
+      <ul class="ex-row">
+        <li class="ex"><button class="ex-open" type="button" data-ig-code="DS238BvCk-6" aria-haspopup="dialog"><span class="arch"><img src="assets/explainers/DS238BvCk-6.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="dur">٣٥ ثانية</span><span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span></span><span class="ex-title">شنو أكثر شي يتعبك بالبيت؟</span><span class="ex-meta">من المكتب، والقطعة بيده</span></button></li>
+        <li class="ex"><a class="ex-open" href="https://www.instagram.com/reel/DZSwKPMMDU_/" target="_blank" rel="noopener"><span class="arch"><img src="assets/explainers/DZSwKPMMDU_.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="dur">٣٥ ثانية</span><span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span></span><span class="ex-title">جدار <span class="n">٢٠</span> سم، وبالنص كونكريت</span><span class="ex-meta">من جوّا بيت دا ينبني <span class="nw">· ينفتح بالانستا</span></span></a></li>
+        <li class="ex"><a class="ex-open" href="https://www.instagram.com/reel/DZNoFiYubZy/" target="_blank" rel="noopener"><span class="arch"><img src="assets/explainers/DZNoFiYubZy.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="dur">١٨ ثانية</span><span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span></span><span class="ex-title">حر الصيف وبرد الشتا</span><span class="ex-meta">من جوّا بيت دا ينبني <span class="nw">· ينفتح بالانستا</span></span></a></li>
+        <li class="ex"><a class="ex-open" href="https://www.instagram.com/reel/DZQJdlzuMli/" target="_blank" rel="noopener"><span class="arch"><img src="assets/explainers/DZQJdlzuMli.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="dur">٢٨ ثانية</span><span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span></span><span class="ex-title">للي يحب المساحة الواسعة</span><span class="ex-meta">من غرفة ببيت <span class="en">ICF</span> <span class="nw">· ينفتح بالانستا</span></span></a></li>
+        <li class="ex"><a class="ex-open" href="https://www.instagram.com/reel/DZsk3yzm3i7/" target="_blank" rel="noopener"><span class="arch"><img src="assets/explainers/DZsk3yzm3i7.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="dur">٢١ ثانية</span><span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span></span><span class="ex-title">تأسيس الصحيات بجدار الـ&nbsp;<span class="en">ICF</span></span><span class="ex-meta">من الموقع، يمّ الجدار <span class="nw">· ينفتح بالانستا</span></span></a></li>
+        <li class="ex"><button class="ex-open" type="button" data-ig-code="DdHaF7fOImv" aria-haspopup="dialog"><span class="arch"><img src="assets/explainers/DdHaF7fOImv.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="dur">٢٦ ثانية</span><span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span></span><span class="ex-title">لبخ الجص على جدار الـ&nbsp;<span class="en">ICF</span></span><span class="ex-meta">الجص ينلبخ عادي مثل البلوك</span></button></li>
+        <li class="ex"><button class="ex-open" type="button" data-ig-code="DO39bImDGYH" aria-haspopup="dialog"><span class="arch"><img src="assets/explainers/DO39bImDGYH.jpg" alt="" width="540" height="960" loading="lazy" decoding="async"><span class="dur">١٨ ثانية</span><span class="play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span></span><span class="ex-title">العزل يبدي من القطعة</span><span class="ex-meta">من المكتب، والقطع على الميز</span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<dialog class="ig-dialog" id="igDialog" aria-labelledby="igTitle">
+  <div class="ig-bar">
+    <b id="igTitle">فيديو من إنستغرام</b>
+    <button class="ig-close" type="button" aria-label="سكّر الفيديو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="ig-frame"></div>
+  <a class="ig-out" href="https://www.instagram.com/icf_blocks_iraq/" target="_blank" rel="noopener">ما اشتغل؟ افتحه بالانستا</a>
+</dialog>
+
+<!-- ========== Warranty ========== -->
+<section class="sec dark warranty" id="warranty" data-t="24" data-name="الضمان">
+  <div class="wrap">
+    <div class="tablet">
+      <p class="fifty rake" aria-hidden="true">٥٠<small>سنة</small></p>
+      <div>
+        <h2>ضمان <span class="n">٥٠</span> سنة</h2>
+        <p>الهيكل كونكريت مسلّح، والفلين يحميه من برّا وجوّا. اسألنا شنو يشمل الضمان وشلون ينكتب.</p>
+        <a class="btn btn-slate wa-link" data-msg="السلام عليكم، أريد أعرف تفاصيل ضمان الـ ٥٠ سنة على بيت ICF." href="https://wa.me/9647752222552" target="_blank" rel="noopener">اسألنا عن تفاصيل الضمان</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="sec dark faq-sec" id="faq" data-t="24" data-name="أسئلة">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2 class="carve rake">أسئلة تتكرر علينا</h2>
+    </div>
+    <div class="faq">
+      <details><summary>كم الكلفة؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>تختلف حسب المساحة والتصميم وعدد الطوابق. <a class="wa-link" href="https://wa.me/9647752222552" target="_blank" rel="noopener">دزّلنا مساحة أرضك واتساب</a> وننطيك عرض سعر مفصّل.</p></details>
+      <details><summary>الفلين يتحمل؟ من وين تجي قوة الجدار؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>الفلين هو القالب والعازل، والقوة من الكونكريت المسلّح اللي بالنص. الجدار نفسه هيكل البيت.</p></details>
+      <details><summary>شلون يصير شكل الجدار من برّا وجوّا؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>الفلين ينغطى بطبقة إنهاء مثل أي بيت: لبخ ويه شبك، أو حجر، أو أي واجهة تختارها. شكل البيت ما يختلف، الفرق جوّا الجدار.</p></details>
+      <details><summary>السطح هم معزول؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>إي. السطح ينفرش بيه فلين، وفوقه شيش وصبّة، حتى يكون العزل كامل للجدران والسطح.</p></details>
+      <details><summary>يصلح لبيت طابقين أو أكثر؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>الجدار كونكريت مسلّح، فيتصمم حسب عدد الطوابق والأحمال. مهندسينا يحسبوها لكل مشروع قبل ما نبدي.</p></details>
+      <details><summary><span>الـ&nbsp;<span class="en">ICF</span> يحترق؟</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>الكونكريت اللي بالنص ما يحترق، والفلين اللي نستخدمه معالج بمواد ضد الاحتراق، ويتغطى بالكامل باللبخ من الجهتين. جدران ICF مفحوصة بكونكريت حوالي ١٠ سم أخذت تقييم ساعتين بفحص النار الرسمي (منتجات مفحوصة ويه بورد جبس من جوّا).</p></details>
+      <details><summary>شنو الفرق بينه وبين البلوك ويه فلين؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>الجدار نفسه قريب بالعزل، بس بالبلوك ويه فلين الفلين يغطي الجدار بس: الدنكة والجسور والسطح يبقون كونكريت مكشوف ومنها يدخل الحر. بالـ&nbsp;ICF الفلين ماشي على كل الجدران والسطح بلا انقطاع، والجدار نفسه هو الهيكل.</p></details>
+      <details><summary>الفلين يتلف ويه الوقت؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>لا، إذا يبقى محمي باللبخ. هيئة BBA البريطانية قيّمت عمر قوالب الفلين (لمنتج بريطاني) بأكثر من ٦٠ سنة، وبالنرويج فلين مدفون ٢٤ سنة تحت الطرق ما نقصت قوته. والعفن ما ياكل الفلين، والفلين اللي نشتغل بيه بيه مواد مضادة للحشرات.</p></details>
+      <details><summary>يعزل الصوت؟<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>جدار بكونكريت ١٠ سم مكسي ببورد جبس من الجهتين تقييمه بالمختبر STC من ٤٨ إلى ٥١، يعني الحجي العالي بالزور ينسمع. بالبناء الحقيقي الرقم ينزل شوية. الشبابيك أضعف نقطة، فننصح بزجاج مزدوج.</p></details>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" data-view="standards" aria-label="المعايير" hidden>
+<!-- ========== International standards ========== -->
+<section class="sec dark standards" id="standards" data-t="28" data-name="المعايير العالمية">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve rake">هاي المعايير اللي ينفحص بيها الـ&nbsp;<span class="en">ICF</span> بالعالم</h2>
+      <p>الـ&nbsp;<span class="en">ICF</span> مو تجربة: إله مواصفات وأدلة فحص بأمريكا وكندا وأوروبا، وجداره ضمن حدود مدونة العزل العراقية. هاي أهمها، وشنو تفحص:</p>
+    </div>
+    <ul class="std">
+      <li><b class="ar">مدونة العزل العراقية</b><p>مدونة العزل الحراري (م.ب.ع ٥٠١) من مجلس البناء العراقي تشترط الجدار الخارجي ما يزيد على ٠٫٨. جدار الـ&nbsp;<span class="en">ICF</span> مالتنا يطلع ٠٫٣٣ بحساب المدونة نفسها، والبلوك ١٫٠٦ والطابوق ١٫٤٩.</p></li>
+      <li><b>EAD 340309</b><p>دليل التقييم الأوروبي لعلامة CE لقوالب <span class="en">ICF</span>، ونطاقه يشمل البلوك اللي ربطه من نفس الفلين — مثل بلوكنا.<small>كان اسمه ETAG 009، من سنة ٢٠٠٢</small></p></li>
+      <li><b>ASTM E2634</b><p>مواصفة أنظمة <span class="en">ICF</span> اللي جدارها مسطّح بأمريكا الشمالية: الفلين، والربط، ومراقبة الجودة.</p></li>
+      <li><b>ASTM E119</b><p>فحص مقاومة الحريق بالساعات، للجدار الكامل وهو شايل حمل.</p></li>
+      <li><b class="ar">السعودية</b><p>وزارة البلديات والإسكان حاطّة الـ&nbsp;<span class="en">ICF</span> من ضمن ٦ طرق بناء حديثة معتمدة بمبادرة البناء الحديث.</p></li>
+    </ul>
+    <details class="fold std-more" open>
+      <summary>باقي المعايير <span class="n">(٦)</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+      <ul class="std">
+        <li><b>ICC‑ES AC353</b><p>معايير التقييم الأمريكية، وأشهر ماركات <span class="en">ICF</span> عدها تقارير تقييم عليها.</p></li>
+        <li><b>ASTM E90</b><p>فحص عزل الصوت بالمختبر، ومنه يطلع رقم STC.</p></li>
+        <li><b>ASTM C1363</b><p>فحص الصندوق الحراري: يقيس الحرارة اللي تعبر الجدار فعلاً.</p></li>
+        <li><b>ASTM C578</b><p>مواصفة أنواع الفلين: الكثافة وقوة العزل.</p></li>
+        <li><b>ACI 318<br>ACI PRC‑560</b><p>الجدار يتصمم كونكريت مسلّح، ومعهد الكونكريت الأمريكي عنده تقرير خاص بالـ&nbsp;<span class="en">ICF</span>.</p></li>
+        <li><b>FEMA P‑320</b><p>الـ&nbsp;<span class="en">ICF</span> من أربع مواد جدران بدليل الملاجئ الأمريكي (تصميمه بكونكريت ١٥ سم).</p></li>
+      </ul>
+    </details>
+    <p class="note-pale">هاي معايير يتفحص بيها نظام الـ&nbsp;<span class="en">ICF</span> بالعالم، مو شهادات صادرة باسم شركتنا. شهادات المادة اللي نستخدمها (الكثافة، والعزل، ومقاومة الاشتعال) نعرضها هنا من نستلمها من المورّد.</p>
+
+    <div class="world">
+      <div>
+        <h3>فكرة عمرها <span class="n">٦٠</span>&nbsp;سنة… وتبني أبراج</h3>
+        <p>أول براءة اختراع لقوالب الفلين سجّلها الكندي ڤيرنر گريگوري سنة&nbsp;١٩٦٦. اليوم سوق الـ&nbsp;<span class="en">ICF</span> أكثر من مليار دولار بالسنة، وبكندا بنوا بيه برجين بحدود ٢٥ طابق، وبرج ٢٢ طابق انبنى بمعدل طابق كل أسبوع.</p>
+      </div>
+      <div>
+        <div class="countries" aria-label="دول يستخدم بيها ICF"><span>كندا</span><span>أمريكا</span><span>ألمانيا</span><span>بريطانيا</span><span>السعودية</span></div>
+      </div>
+    </div>
+
+    <!-- the page's sources live with the standards since 2026-12-16 (owner: not on the first screen) -->
+    <div class="refs">
+      <details class="sources">
+        <summary>المصادر<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="src-note">الأرقام من فحوصات ودراسات عالمية منشورة على جدران <span class="en">ICF</span>، وأرقام جدارنا (٥ + ١٠ + ٥ سم) والجدران الثانية ودرجات الحرارة كلها من مدونة العزل الحراري العراقية.</p>
+        <ul>
+          <li><a href="https://ibc.moch.gov.iq/books/%d9%85%d8%af%d9%88%d9%86%d8%a9-%d8%a7%d9%84%d8%b9%d8%b2%d9%84-%d8%a7%d9%84%d8%ad%d8%b1%d8%a7%d8%b1%d9%8a/" target="_blank" rel="noopener">مجلس البناء العراقي: مدونة العزل الحراري (م.ب.ع ٥٠١)</a></li>
+          <li><a href="https://www.mdpi.com/2075-5309/14/9/2599" target="_blank" rel="noopener">فحص الصندوق الحراري لجدار ICF بمصر (MDPI 2024)</a></li>
+          <li><a href="https://web.ornl.gov/sci/buildings/conf-archive/2001%20B8%20papers/080_Kosny.pdf" target="_blank" rel="noopener">مختبر أوك ريدج الأمريكي: جدران ICF</a></li>
+          <li><a href="https://www.iea.org/files/b9730e0e-93c2-4ece-814a-65387b6a3dda/Iraq_Ch3_ARA_Web.docx.pdf" target="_blank" rel="noopener">الوكالة الدولية للطاقة: الكهرباء بالعراق</a></li>
+          <li><a href="https://www.depts.ttu.edu/nwi/research/DebrisImpact/Reports/TTU_Final_NIST_Report_numbered.pdf" target="_blank" rel="noopener">جامعة تكساس تك: فحص الشظايا</a></li>
+          <li><a href="https://www.fema.gov/sites/default/files/documents/fema_rsl_fema-p-361-safe-rooms-for-tornadoes-and-hurricanes_042025.pdf" target="_blank" rel="noopener">FEMA P‑361</a></li>
+          <li><a href="https://www.floridabuilding.org/upload/PR_Certificate/FL10431_R2_C_CAC_SDReport_180731135059.pdf" target="_blank" rel="noopener">Intertek: شهادة حريق وحمل لجدار ICF</a></li>
+          <li><a href="https://www.nrmca.org/wp-content/uploads/2022/07/Compilation_of_Acoustic_Information_for_Concrete_Construction.pdf" target="_blank" rel="noopener">NRMCA: عزل الصوت بالكونكريت</a></li>
+          <li><a href="https://bewi.com/wp-content/uploads/2023/11/BBA-certificate-20-5808-Thermomur-ICF.pdf" target="_blank" rel="noopener">BBA: عمر قوالب الفلين</a></li>
+          <li><a href="https://www.eota.eu/download?file=/2017/17-34-0309/ead%20for%20ojeu/ead%20340309-00-0305_ojeu2021.pdf" target="_blank" rel="noopener">EAD 340309 الأوروبي</a></li>
+          <li><a href="https://saudipedia.com/en/article/1815/government-and-politics/municipal-affairs-and-housing/modern-construction-initiative" target="_blank" rel="noopener">مبادرة البناء الحديث السعودية</a></li>
+          <li><a href="https://patents.google.com/patent/US3552076A/en" target="_blank" rel="noopener">براءة اختراع گريگوري</a> · <a href="https://icfmag.com/2018/11/benchmarks-an-update/" target="_blank" rel="noopener">أطول بنايات ICF</a> · <a href="https://www.gminsights.com/industry-analysis/insulated-concrete-form-market" target="_blank" rel="noopener">حجم السوق</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" data-view="us" aria-label="الشركة" hidden>
+<!-- ========== Who builds it: confirmed company facts and real frames from one of our sites ========== -->
+<section class="sec dark us" id="us" data-t="24" data-name="الشركة">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve rake">منو يبنيلك؟ <span class="nw">أسوار الموصل،</span> من سنة <span class="n">٢٠٠٥</span></h2>
+      <p>شركة للهندسة والبناء والمقاولات العامة بالموصل. هاي صور من موقع واحد من بيوت الـ&nbsp;<span class="en">ICF</span> مالتنا، مو من الإنترنت. دزّلنا مساحة أرضك وننطيك عرض سعر مفصّل.</p>
+    </div>
+    <div class="site-row">
+      <figure class="site">
+        <span class="arch"><img src="assets/site/site-plumbing.webp" width="600" height="1067" alt="بوكس كهرباء وتمديدات جوّا جدار فلين ICF قبل اللبخ" loading="lazy" decoding="async"></span>
+        <figcaption>تمديدات الكهرباء والماي بجدار الـ&nbsp;<span class="en">ICF</span>، قبل اللبخ</figcaption>
+      </figure>
+      <figure class="site">
+        <span class="arch"><img src="assets/site/site-wall.webp" width="600" height="1067" alt="جدار ICF من قطع الفلين ويه فتحة شباك، قبل اللبخ" loading="lazy" decoding="async"></span>
+        <figcaption>جدار الـ&nbsp;<span class="en">ICF</span> وفتحة الشباك، قبل اللبخ</figcaption>
+      </figure>
+    </div>
+    <dl class="facts">
+      <div><dt>العنوان</dt><dd>الموصل – دورة طاهر زيناوة<br>سايدين محطة أرض النور</dd></div>
+      <div><dt>الدوام</dt><dd>من السبت للخميس، من ١٠ الصبح لـ٦ المسا<br>الجمعة عطلة</dd></div>
+      <div><dt>التلفون</dt><dd><a class="ltr" href="tel:+9647752222552">0775 222 2552</a><br><a class="ltr" href="tel:+9647852222552">0785 222 2552</a></dd></div>
+    </dl>
+    <a class="btn btn-marble" href="#quote">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg>
+      اطلب عرض سعر لبيتك
+    </a>
+  </div>
+</section>
+
+<!-- ========== Quote request: the form only writes a WhatsApp message; nothing is kept ========== -->
+<section class="sec dark quote" id="quote" data-t="24" data-name="عرض سعر">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="carve rake">اطلب عرض سعر لبيتك</h2>
+      <p>اكتب مساحة أرضك وعدد الطوابق، ونفتحلك رسالة واتساب جاهزة لرقم الشركة. انت تدزّها بنفسك، والتطبيق ما يحفظ أي معلومة منها.</p>
+    </div>
+    <form class="qform" id="quoteForm" novalidate>
+      <div>
+        <label class="q" for="qName">الاسم <small>(اختياري)</small></label>
+        <input id="qName" name="name" type="text" autocomplete="name" enterkeyhint="next">
+      </div>
+      <div>
+        <label class="q" for="qLand">مساحة الأرض بالمتر المربع</label>
+        <input id="qLand" name="land" type="text" inputmode="numeric" placeholder="مثلاً ٢٠٠" aria-describedby="qErr" enterkeyhint="next">
+      </div>
+      <fieldset class="field">
+        <legend>عدد الطوابق</legend>
+        <div class="seg">
+          <label><input type="radio" name="qfloors" value="1" checked><span>طابق واحد</span></label>
+          <label><input type="radio" name="qfloors" value="2"><span>طابقين</span></label>
+          <label><input type="radio" name="qfloors" value="3"><span>٣ طوابق</span></label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="q" for="qPlace">وين الأرض؟ <small>(اختياري)</small></label>
+        <input id="qPlace" name="place" type="text" placeholder="المنطقة أو الحي" enterkeyhint="next">
+      </div>
+      <div>
+        <label class="q" for="qNote">ملاحظات <small>(اختياري)</small></label>
+        <textarea id="qNote" name="note" rows="3"></textarea>
+      </div>
+      <p class="qerr" id="qErr" role="alert" hidden></p>
+      <button class="btn btn-marble" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>جهّز الرسالة بالواتساب</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========== Contact: the serdab floor ========== -->
+<section class="sec dark cta" id="contact" data-t="24" data-name="السرداب">
+  <div class="wrap">
+    <h2 class="carve rake">انزل للسرداب… وابني بيتك بارد</h2>
+    <p>دزّلنا مساحة أرضك أو نتيجة الحاسبة واتساب، ونجاوبك على كل سؤال عن البناء بنظام <span class="en">ICF</span>.</p>
+    <a class="big-phone ltr" href="tel:+9647752222552">0775 222 2552</a>
+    <div class="cta-actions">
+      <a class="btn btn-marble wa-link" href="https://wa.me/9647752222552" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>
+        دزّ نتيجتك واتساب
+      </a>
+      <a class="btn btn-ghost" href="tel:+9647752222552">
+        <svg aria-hidden="true"><use href="#i-phone"/></svg>
+        اتصل هسّه
+      </a>
+    </div>
+  </div>
+</section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="by">
+      <span class="logo"><img src="assets/logo-96.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span>
+      <span><b>شركة أسوار الموصل</b>للهندسة والبناء والمقاولات العامة</span>
+    </div>
+    <nav class="foot-links" aria-label="روابط">
+      <a href="https://www.instagram.com/icf_blocks_iraq/" target="_blank" rel="noopener">انستا الـ&nbsp;<span class="en">ICF</span></a>
+      <a href="https://www.facebook.com/ICF.IRAQ/" target="_blank" rel="noopener">فيسبوك الـ&nbsp;<span class="en">ICF</span></a>
+      <a href="https://www.instagram.com/aswaar_al_mosul/" target="_blank" rel="noopener">انستا الشركة</a>
+      <a href="https://www.facebook.com/aswaar.mosul" target="_blank" rel="noopener">فيسبوك الشركة</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <!-- «موقع الشركة الرئيسي»: put the link back here once the company site is online (in the publish folder it is href="../") -->
+    </nav>
+    <ul class="foot-contact">
+      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span>الموصل – دورة طاهر زيناوة – سايدين محطة أرض النور</span></li>
+      <li><svg aria-hidden="true"><use href="#i-phone"/></svg><span><a class="ltr" href="tel:+9647752222552">0775 222 2552</a> · <a class="ltr" href="tel:+9647852222552">0785 222 2552</a></span></li>
+      <li><svg aria-hidden="true"><use href="#i-wa"/></svg><a href="https://wa.me/9647752222552" target="_blank" rel="noopener">دزّلنا واتساب</a></li>
+      <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>من السبت للخميس، من ١٠ الصبح لـ٦ المسا. الجمعة عطلة</span></li>
+    </ul>
+    <div class="copy">© <span id="year">2026</span> <span class="en">ICF</span> · شركة أسوار الموصل — الموصل، نينوى، العراق</div>
+  </div>
+</footer>
+
+<div class="rail" id="rail" aria-hidden="true">
+  <div class="tube"><div class="mercury" id="mercury"></div><div class="stops" id="stops"></div><div class="now" id="now"><span class="t">٤٦°</span><small>الشارع</small></div></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  // phones: each fact's paragraph and source fold behind one tap; wider screens keep them open and never show the switch
+  const PHONE = matchMedia('(max-width: 640px)');
+  const setFolds = () => $$('details.fold').forEach(d => { d.open = !PHONE.matches; });
+  setFolds(); PHONE.addEventListener('change', setFolds);
+  const nf0 = new Intl.NumberFormat('ar-IQ-u-nu-arab', { maximumFractionDigits: 0 });
+  const nf1 = new Intl.NumberFormat('ar-IQ-u-nu-arab', { maximumFractionDigits: 1 });
+  const nf = (v, d = 1) => (d === 0 ? nf0 : nf1).format(v);
+  // the motion tokens live in CSS; the script reads the same values once, on first use, never while the page is
+  // still being built (reading computed style there would force a full style pass before the first paint)
+  let M0 = null;
+  const M = new Proxy({}, { get: (_, k) => {
+    if (!M0) {
+      const tok = getComputedStyle(root), ms = n => parseFloat(tok.getPropertyValue(n)) || 0, ez = n => tok.getPropertyValue(n).trim() || 'ease';
+      M0 = { tick: ms('--dur-tick'), ui: ms('--dur-ui'), uiOut: ms('--dur-ui-out'), pass: ms('--dur-pass'), fill: ms('--dur-fill'),
+        settle: ez('--ease-settle'), rake: ez('--ease-rake'), sink: ez('--ease-sink') };
+    }
+    return M0[k];
+  } });
+  const igDialog = $('#igDialog');
+
+  // ---------- reel posters: first, in their own block, so nothing else can stop them ----------
+  try {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.poster = e.target.dataset.poster;
+      io.unobserve(e.target);
+    }), { rootMargin: '1200px 0px' });
+    $$('.reel video[data-poster]').forEach(v => io.observe(v));
+  } catch { $$('.reel video[data-poster]').forEach(v => { v.poster = v.dataset.poster; }); }
+
+  // ---------- the motion gate: without it every section renders finished from the first frame ----------
+  let motion = false;
+  try { motion = !RM.matches && 'IntersectionObserver' in window; if (motion) root.classList.add('motion'); } catch {}
+  const finishArmed = () => $$('.armed, .playing').forEach(el => { el.classList.remove('armed', 'playing', 'play'); el.style.willChange = ''; });
+  const killMotion = () => {
+    motion = false;
+    root.classList.remove('motion');
+    finishArmed();
+    // finish only clock-driven animations; the scroll-driven ones (lintel strip, rail) must keep following the scroll
+    try { document.getAnimations().forEach(a => { try { if (a.timeline === document.timeline) a.finish(); } catch {} }); } catch {}
+  };
+  RM.addEventListener?.('change', () => { if (RM.matches) { killMotion(); tour.stop(); } });
+  addEventListener('pageshow', e => { if (e.persisted) finishArmed(); });      // nothing replays after back / forward
+
+  // one authored sequence at a time; light passes are dropped rather than queued
+  const seq = { group: '', until: 0 };
+  const play = (name, dur, fn, { drop = false } = {}) => {
+    const group = name.split(':')[0], wait = seq.until - performance.now();
+    const start = () => { seq.group = group; seq.until = performance.now() + dur; try { performance.mark('motion:' + name); } catch {} fn(); };
+    if (wait > 0 && seq.group !== group) { if (drop) return false; setTimeout(start, Math.min(wait, 1200)); return true; }
+    start(); return true;
+  };
+
+  // a moment is armed only if its section is still fully below the fold when the page first looks at it
+  const armJobs = new Map();
+  const armIO = motion ? new IntersectionObserver(es => es.forEach(e => {
+    armIO.unobserve(e.target);
+    const jobs = armJobs.get(e.target) || [];
+    armJobs.delete(e.target);
+    const below = e.rootBounds ? e.boundingClientRect.top >= e.rootBounds.height : e.boundingClientRect.top > innerHeight;
+    if (below && motion) jobs.forEach(j => { try { j(); } catch { killMotion(); } });
+  })) : null;
+  const arm = (section, job) => {
+    if (!armIO || !section) return;
+    const screen = section.closest('.view');
+    if (screen && screen.hidden) { (screen._arm || (screen._arm = [])).push(job); return; }
+    if (!armJobs.has(section)) { armJobs.set(section, []); armIO.observe(section); }
+    armJobs.get(section).push(job);
+  };
+  // fire once an element has been visible enough for long enough; a quick flick past does not use it up.
+  // "Enough" is a share of the element, or half the screen for anything taller than the screen.
+  // Failsafe: if it is clearly being looked at (a quarter of itself or of the screen) for 4 s and still has not
+  // qualified, fail() runs (the moments pass their own play here). A sliver peeking in never uses the moment up.
+  const STEPS10 = Array.from({ length: 11 }, (_, i) => i / 10);
+  const seenAt = (e, share) => e.isIntersecting && (e.intersectionRatio >= share || (e.rootBounds && e.intersectionRect.height >= e.rootBounds.height * share));
+  const watch = (el, ratio, dwell, go, fail) => {
+    let t = 0, guard = 0, done = false;
+    const io = new IntersectionObserver(es => {
+      const e = es[es.length - 1];                                     // several entries can arrive at once: the newest is the truth
+      if (done) return;
+      const ok = e.isIntersecting && (e.intersectionRatio >= ratio || (e.rootBounds && e.intersectionRect.height >= e.rootBounds.height * .5));
+      if (fail && seenAt(e, .25) && !guard) guard = setTimeout(() => { if (!done) { done = true; io.disconnect(); fail(); } }, 4000);
+      if (!seenAt(e, .25)) { clearTimeout(guard); guard = 0; }
+      if (ok && !t) t = setTimeout(() => { if (done) return; done = true; clearTimeout(guard); io.disconnect(); go(); }, dwell);
+      if (!ok) { clearTimeout(t); t = 0; }
+    }, { threshold: STEPS10 });
+    io.observe(el);
+  };
+
+  // ---------- the wall diagram: heat takes every way into the chosen house, the foam stops all of it ----------
+  // The house on the right follows the wall picked over it or in the calculator. Block walls carry the roof themselves;
+  // red block, brick, thermostone and block-foam-block stand on columns, so they gain the column and its heat.
+  let diagram = { show() {} };
+  try {
+    const fig = $('.houses'), hb = $('.house.h-block'), hi = $('.house.h-icf');
+    const finish = svg => {
+      clearTimeout(svg._safety);
+      svg.classList.remove('armed', 'playing');
+      svg.style.willChange = '';
+      $$('.arrived', svg).forEach(p => p.classList.remove('arrived'));
+    };
+    const run = (svg, name, dur, lastSel) => play(name, dur, () => {
+      svg.style.willChange = 'transform';
+      svg.classList.add('playing');
+      // each arrowhead appears on the frame its shaft arrives
+      $$('.hs', svg).forEach(p => p.addEventListener('animationend', () => p.classList.add('arrived'), { once: true }));
+      const last = $$(lastSel, svg).filter(el => el.getClientRects().length);   // only the rooms this house shows
+      let left = last.length;
+      last.forEach(el => el.addEventListener('animationend', () => { if (--left <= 0) finish(svg); }, { once: true }));
+      svg._safety = setTimeout(() => finish(svg), dur + 1200);
+    });
+    const NAME = { block: 'بيت بلوك', red: 'بيت بلوك أحمر ودنكة', brick: 'بيت طابوق ودنكة', thermo: 'بيت ثرمستون ودنكة', foam: 'بيت بلوك ويه فلين ودنكة' };
+    let hbSeen = false;
+    new IntersectionObserver(es => { hbSeen = es[es.length - 1].intersectionRatio >= .25; }, { threshold: [0, .25] }).observe(hb);
+    diagram = {
+      show(kind) {
+        if (!NAME[kind] || fig.dataset.kind === kind) return;
+        fig.dataset.kind = kind;
+        fig.setAttribute('aria-label', `مقارنة: ${NAME[kind]} يدخله الحر من السطح${kind === 'block' ? '' : ' والدنكة'} والجدار، وبيت ICF مغلّف بالفلين من كل جهة`);
+        $$('input[name="wallv"]').forEach(el => { el.checked = el.value === kind; });
+        // on screen, after its first play: the heat draws in again along the new house's ways
+        if (!motion || !hbSeen || (hb.classList.contains('armed') && !hb.classList.contains('playing'))) return;
+        clearTimeout(hb._safety);
+        hb.classList.remove('playing');
+        $$('.arrived', hb).forEach(p => p.classList.remove('arrived'));
+        hb.classList.add('armed');
+        hb.getBoundingClientRect();                                    // restart the strokes from the start
+        run(hb, 'f1:swap', 2000, '.h-room');
+      },
+    };
+    if (fig && hb && hi) arm(fig.closest('section'), () => {
+      hb.classList.add('armed'); hi.classList.add('armed');
+      let blockAt = 0, icfWait = 0;
+      const state = new Map([[hb, { vis: false, t: 0, done: false }], [hi, { vis: false, t: 0, done: false }]]);
+      const B = state.get(hb), I = state.get(hi);
+      const decide = () => {
+        if (!B.done && B.vis) { B.done = true; blockAt = performance.now(); run(hb, 'f1:block', 2000, '.h-room'); }
+        if (!I.done && I.vis) {
+          // the block house already scrolled past without playing: show it finished, and let the foam have its moment
+          if (!B.done) { B.done = true; finish(hb); blockAt = performance.now() - 1600; }
+          const wait = 1600 - (performance.now() - blockAt);
+          if (wait > 0) { clearTimeout(icfWait); icfWait = setTimeout(decide, wait); return; }
+          I.done = true; run(hi, 'f1:icf', 600, '.i-stop');
+        }
+        if (B.done && I.done) io.disconnect();
+      };
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        const svg = e.target, s = state.get(svg);
+        s.vis = e.intersectionRatio >= .5;
+        // failsafe: a house clearly in view (a quarter of it or of the screen) for 4 s without reaching the half-way mark
+        // plays anyway, so it is never left undrawn; a sliver peeking in while the visitor reads the heading does not count
+        if (seenAt(e, .25) && !s.done && !s.g) s.g = setTimeout(() => {
+          s.g = 0;
+          if (s.done) return;
+          s.vis = true; decide();
+        }, 4000);
+        if (!seenAt(e, .25)) { clearTimeout(s.g); s.g = 0; }
+        if (!s.vis) { clearTimeout(s.t); s.t = 0; return; }
+        if (!s.t && !s.done) s.t = setTimeout(() => { s.t = 0; decide(); }, 200);
+      }), { threshold: [0, .1, .25, .5, .75, 1] });
+      io.observe(hb); io.observe(hi);
+    });
+  } catch { killMotion(); }
+
+  // ---------- the six heat bars pour together: the same sun hits every wall at once ----------
+  try {
+    const bars = $('#bars');
+    if (bars) arm(bars.closest('section'), () => {
+      bars.classList.add('armed');
+      const end = () => bars.classList.remove('armed', 'play');
+      const pour = () => play('k1', M.fill, () => {
+        bars.classList.add('play');
+        const fills = $$('.fill', bars);
+        let left = fills.length;
+        fills.forEach(f => f.addEventListener('transitionend', () => { if (--left <= 0) end(); }, { once: true }));
+        setTimeout(end, M.fill + 800);
+      });
+      watch(bars, .35, 150, pour, pour);                              // looked at long enough without qualifying: pour anyway
+    });
+  } catch { killMotion(); }
+
+  // ---------- raking light: once per carved line, never over fallback glyphs, three at most at a time ----------
+  try {
+    if (motion) {
+      let active = 0;
+      const queue = [];
+      const light = el => {
+        if (!motion) return;
+        if (active >= 3) { queue.push(el); return; }
+        active++;
+        let over = false;
+        const done = () => {
+          if (over) return;
+          over = true; active--;
+          el.classList.remove('lit'); el.classList.add('raked');            // the pseudo-element and its layer go away
+          const next = queue.shift();
+          if (next) requestAnimationFrame(() => light(next));
+        };
+        el.addEventListener('animationend', e => { if (e.animationName === 'rake') done(); });
+        setTimeout(done, 2700);
+        el.classList.add('lit');
+      };
+      const fontsAt = (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => performance.now());
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        fontsAt.then(t => setTimeout(() => light(e.target), e.target.closest('.hero') ? Math.max(0, t + 400 - performance.now()) : 0));
+      }), { threshold: .3 });
+      $$('.rake').forEach(el => io.observe(el));
+    }
+  } catch { killMotion(); }
+
+  // ---------- the descent: the reading falls from Mosul's 46 to the code's 24 inside, the mercury shows where you are ----------
+  try {
+    let secs = [], stopEls = [];
+    const top = $('.top'), rail = $('#rail'), tube = $('.rail .tube'), stops = $('#stops');
+    const nowT = $('#now .t'), nowName = $('#now small'), readT = $('#readingTop .t');
+    const timeline = CSS.supports && CSS.supports('animation-timeline: scroll()');
+    const wide = matchMedia('(min-width: 1361px)');
+    const hue = t => t >= 48 ? 'var(--fire)' : t >= 37 ? 'var(--heat)' : t >= 30 ? 'var(--m3)' : 'var(--cool)';
+    let G = null, lastP = -1, lastKey = '', lastT = null, lastTick = 0, ticking = false;
+    // layout is read only here, when sizes change; the scroll path reads the cache
+    const measure = () => {
+      secs = $$('main .view:not([hidden]) section[data-t]');
+      stopEls = secs.map(s => {
+        const a = document.createElement('a');
+        a.href = '#' + s.id; a.title = `${nf(+s.dataset.t, 0)}° · ${s.dataset.name}`; a.tabIndex = -1;
+        return a;
+      });
+      stops.replaceChildren(...stopEls);
+      if (!secs.length) { G = null; return; }
+      const vh = innerHeight, docH = Math.max(1, document.documentElement.scrollHeight - vh);
+      G = { vh, docH, tops: secs.map(s => s.offsetTop), hs: secs.map(s => s.offsetHeight) };
+      const S = i => Math.min(100, Math.max(0, (G.tops[i] - .4 * vh) / docH * 100));
+      // each section's reading colours the mercury from where that section starts
+      const ends = secs.map((s, i) => `${hue(+s.dataset.t)} ${S(i).toFixed(2)}%`);
+      const merc = [`${hue(+secs[0].dataset.t)} 0%`, ...ends, `${hue(+secs[secs.length - 1].dataset.t)} 100%`].join(', ');
+      top.style.setProperty('--merc', merc);
+      rail.style.setProperty('--merc', merc);
+      if (wide.matches) {
+        rail.style.setProperty('--tube-h', tube.clientHeight + 'px');
+        secs.forEach((s, i) => { stopEls[i].style.top = Math.min(100, Math.max(0, (G.tops[i] - 68) / docH * 100)) + '%'; });
+      }
+      lastP = -1; lastKey = '';
+      update();
+    };
+    const tempAt = y => {
+      const mid = y + G.vh * .4;
+      let k = 0;
+      while (k < secs.length - 1 && G.tops[k + 1] <= mid) k++;
+      const a = secs[k], b = secs[k + 1];
+      if (!b) return { t: +a.dataset.t, name: a.dataset.name };
+      const from = G.tops[k] + G.hs[k] * .55;                        // hold each reading through most of its section
+      const f = Math.min(1, Math.max(0, (mid - from) / (G.tops[k + 1] - from)));
+      return { t: +a.dataset.t + (b.dataset.t - a.dataset.t) * f, name: f < .5 ? a.dataset.name : b.dataset.name };
+    };
+    // a falling reading drops in from above; scrolling back up it comes in from below; a fling simply swaps
+    const tick = (els, dir) => {
+      const now = performance.now();
+      if (!motion || !dir || now - lastTick < 120 || !M.tick) return;
+      lastTick = now;
+      els.forEach(el => el.animate([{ transform: `translateY(${dir < 0 ? -40 : 40}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { duration: M.tick, easing: M.settle }));
+    };
+    function update() {
+      ticking = false;
+      if (!G) return;
+      const p = Math.min(1, Math.max(0, scrollY / G.docH));
+      if (!timeline && Math.abs(p - lastP) > .001) {
+        lastP = p;
+        top.style.setProperty('--p', p.toFixed(4));
+        if (wide.matches) rail.style.setProperty('--p', p.toFixed(4));
+      }
+      // whole degrees while moving; a section's own half degree (Mosul's winter design 0.5°) shows as it is
+      const { t, name } = tempAt(scrollY), r = Number.isInteger(t * 2) ? t : Math.round(t), key = r + '|' + name;
+      if (key === lastKey) return;
+      lastKey = key;
+      const txt = (r < 0 ? '−' + nf(-r) : nf(r)) + '°', changed = [];      // our own minus: Intl adds a right-to-left mark that flips it
+      if (readT.textContent !== txt) { readT.textContent = txt; changed.push(readT); }
+      if (wide.matches) {
+        if (nowT.textContent !== txt) { nowT.textContent = txt; changed.push(nowT); }
+        if (nowName.textContent !== name) nowName.textContent = name;
+      }
+      if (changed.length && lastT !== null) tick(changed, Math.sign(r - lastT));
+      lastT = r;
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    let mq = false;
+    const remeasure = () => { if (!mq) { mq = true; requestAnimationFrame(() => { mq = false; measure(); }); } };
+    // no measuring while the page is being built: the observer's first report comes right after the first layout,
+    // when reading positions costs nothing (the header already shows ٤٦°, the right reading at the top)
+    new ResizeObserver(remeasure).observe($('main'));
+    addEventListener('resize', remeasure);
+    addEventListener('load', remeasure);
+    document.fonts?.ready.then(remeasure);
+    document.addEventListener('toggle', remeasure, true);
+    document.addEventListener('viewchange', remeasure);
+    wide.addEventListener?.('change', remeasure);
+  } catch {}
+
+  // ---------- the calculator: heat through the walls at the hottest hour, in generator amperes ----------
+  // U-values (W/m²K), all from the Iraqi Thermal Insulation Code (م.ب.ع 501, 2013), owner's word 2026-12-16 («كلشي يطبق على قياسات مجلس البناء»):
+  // every wall plastered (2 cm gypsum in, 2 cm cement 1:3 out), Rsi 0.13 + Rse 0.04; EPS at k 0.037 (the top of table B-3), concrete k 1.49 (B-1):
+  // icf = 5 EPS + 10 concrete + 5 EPS (0.334); block = 20 cm hollow concrete block (c 1.40, table B-2); red = 24 cm perforated clay brick (c 1.37, B-2);
+  // brick = 24 cm solid brick (table C-1: 1.493); thermo = 20 cm thermostone (k 0.21, B-1); foam = 20 cm block + 5 cm EPS
+  const WALL_U = { icf: .33, block: 1.06, red: 1.05, brick: 1.49, thermo: .85, foam: .44 };
+  const WALL_NAME = { block: 'بيت البلوك', red: 'بيت البلوك الأحمر', brick: 'بيت الطابوق', thermo: 'بيت الثرمستون', foam: 'بيت البلوك ويه فلين' };
+  // INSIDE = the code's summer design temperature for homes (table 2-5/1); Mosul's summer design temperature, 46°, is the slider's start (table 2-2/1)
+  const INSIDE = 24, STOREY = 3.2, OPEN = .15, COP = 3, VOLT = 220, WA = '9647752222552';
+  // start from whatever the controls show, so a restored form and the numbers never disagree
+  const picked = name => document.querySelector(`input[name="${name}"]:checked`);
+  const state = { area: 150, floors: +(picked('floors')?.value || 1), tout: 46, wall: picked('wall')?.value || 'block' };
+  let ampPrice = 0;
+
+  // steady-state conduction through the walls only (no sun on the walls, no roof)
+  const heat = kind => {
+    const side = Math.sqrt(state.area), walls = 4 * side * STOREY * state.floors * (1 - OPEN);
+    const flux = (state.tout - INSIDE) * WALL_U[kind], watts = walls * flux;
+    return { watts, flux, tons: watts / 3517, amps: watts / COP / VOLT };
+  };
+  const outCache = new Map();
+  const outs = name => { if (!outCache.has(name)) outCache.set(name, $$(`[data-out="${name}"]`)); return outCache.get(name); };
+  const put = (name, text) => outs(name).forEach(el => { if (el.textContent !== text) el.textContent = text; });
+  const paintRange = el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%');
+
+  // cooling load in tons, said the way people buy air conditioners
+  const acText = t => {
+    if (t < .75) return 'يعني أقل من سبلت طن واحد';
+    if (t < 1.25) return 'يعني سبلت طن واحد شغّال طول الظهر';
+    if (t < 1.75) return 'يعني سبلت طن ونص شغّال طول الظهر';
+    const n = Math.max(1, Math.round(t / 2));
+    return n === 1 ? 'يعني سبلت ٢ طن شغّال طول الظهر' : n === 2 ? 'يعني سبلتين ٢ طن شغّالات طول الظهر' : `يعني ${nf(n, 0)} سبالت ٢ طن شغّالات طول الظهر`;
+  };
+  // amperes to one decimal: whole amperes rounded small differences away to zero
+  const r1 = v => Math.round(v * 10) / 10;
+  const money = saved => ampPrice > 0 ? Math.round(saved * ampPrice / 250) * 250 : 0;
+  // the share of wall heat ICF removes depends only on the two walls, never on size or weather
+  const cut = kind => Math.round((1 - WALL_U.icf / WALL_U[kind]) * 100);
+  // walls whose own number is close to ICF: say where the rest of their heat comes in
+  const WALL_NOTE = {
+    foam: 'الجدار نفسه قريب من الـ ICF، بس هذا حساب الجدار بس: ببيت البلوك ويه فلين الدنكة والجسور والسطح يبقون بلا فلين، ويدخّلون حر ما محسوب هنا.',
+    thermo: 'هذا حساب الجدار بس: ببيت الثرمستون الدنكة والجسور والسطح يبقون بلا عزل، ويدخّلون حر ما محسوب هنا.'
+  };
+  function waText(oA, iA, saved, o) {
+    const m = money(saved);
+    return `السلام عليكم، حسبت بيتي بموقع ICF:\nمساحة الطابق ${nf(state.area, 0)} م²، ${state.floors === 1 ? 'طابق واحد' : nf(state.floors, 0) + ' طوابق'}، وبرّا ${nf(state.tout, 0)}°.\n` +
+      `${WALL_NAME[state.wall]}: يحتاج حوالي ${nf(oA)} أمبير من المولدة للسبلت، بس للحر اللي يدخل من الجدران (${acText(o.tons).replace('يعني ', '')}).\nبيت ICF: حوالي ${nf(iA)} أمبير.\n` +
+      `يعني أوفّر تقريباً ${nf(saved)} أمبير من الاشتراك، وحر الجدران أقل بـ${nf(cut(state.wall), 0)}٪.` +
+      (m ? `\nعلى سعر ${nf(ampPrice, 0)} دينار للأمبير، هذا حوالي ${nf(m, 0)} دينار بالشهر.` : '') +
+      `\nأريد أعرف أكثر عن البناء بنظام ICF.`;
+  }
+  const flows = { other: { el: $('#cvOther'), kind: 'other', flux: 51 }, icf: { el: $('#cvIcf'), kind: 'icf', flux: 7 } };
+  const waLinks = $$('.wa-link:not([data-msg])'), ranges = $$('[data-bind]');
+  let lastWall = state.wall;
+  function render() {
+    // saving = the difference of the two figures exactly as shown, so the cards always add up
+    const o = heat(state.wall), i = heat('icf'), oA = r1(o.amps), iA = r1(i.amps), saved = Math.max(0, r1(oA - iA)), m = money(saved);
+    put('area', nf(state.area, 0) + ' م²');
+    put('tout', nf(state.tout, 0) + '°');
+    put('amps', nf(saved));
+    put('pct', nf(cut(state.wall), 0) + '٪');
+    put('otherName', WALL_NAME[state.wall]);
+    put('kwOther', nf(o.watts / 1000)); put('kwIcf', nf(i.watts / 1000));
+    put('ampsOther', nf(oA)); put('ampsIcf', nf(iA));
+    put('acOther', acText(o.tons)); put('acIcf', acText(i.tons));
+    outs('wallNote').forEach(el => { el.textContent = WALL_NOTE[state.wall] || ''; el.hidden = !WALL_NOTE[state.wall]; });
+    put('money', m ? `يعني تدفع حوالي ${nf(m, 0)} دينار أقل كل شهر بالصيف، من الجدران بس.` : 'اكتب السعر وشوف كم توفّر بالدينار.');
+    ranges.forEach(el => { const v = state[el.dataset.bind]; if (+el.value !== v) el.value = v; paintRange(el); });
+    $$('input[name="wall"]').forEach(el => { el.checked = el.value === state.wall; });
+    $$('input[name="floors"]').forEach(el => { el.checked = +el.value === state.floors; });
+    $$('select[data-wall]').forEach(el => { el.value = state.wall; });
+    diagram.show(state.wall);                                         // the wall diagram shows the same house
+    const href = `https://wa.me/${WA}?text=${encodeURIComponent(waText(oA, iA, saved, o))}`;
+    waLinks.forEach(a => { a.href = href; });
+    flows.other.flux = o.flux; flows.icf.flux = i.flux;
+    if (state.wall !== lastWall) { heatFlow.swapWall(lastWall, state.wall); lastWall = state.wall; }
+    heatFlow.restyle();
+  }
+  // many input events in one frame make one render
+  let rq = 0;
+  const schedule = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; render(); }); };
+  $$('.wa-link[data-msg]').forEach(a => { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.msg)}`; });
+
+  // ---------- heat crossing the wall: dots from the street side; how many get through follows the real flux ----------
+  const heatFlow = (() => {
+    const FLUX_MAX = (50 - INSIDE) * Math.max(...Object.values(WALL_U)), POOL = 96, SWAP = 240;
+    const SOLID = { block: '#9aa3ab', red: '#b4583c', brick: '#a5654b', thermo: '#d8d3c8', foam: '#9aa3ab' };
+    const F = Object.values(flows);
+    let raf = 0, last = 0;
+    for (const f of F) Object.assign(f, { w: 0, h: 0, dpr: 1, dots: Array.from({ length: POOL }, () => ({ on: false })), acc: 0, warm: 0,
+      layer: document.createElement('canvas'), prevLayer: document.createElement('canvas'), swapAt: -1e9, seen: false, vis: false, warmed: false });
+
+    function drawWall(ctx, w, h, kind) {
+      const x0 = w * .44, x1 = w * .56, ww = x1 - x0;
+      if (kind === 'icf') {
+        const fw = ww * .25;
+        ctx.fillStyle = '#f4f7f9'; ctx.fillRect(x0, 0, fw, h); ctx.fillRect(x1 - fw, 0, fw, h);
+        ctx.fillStyle = '#9aa4ad'; ctx.fillRect(x0 + fw, 0, ww - 2 * fw, h);
+      } else {
+        ctx.fillStyle = SOLID[kind]; ctx.fillRect(x0, 0, ww, h);
+        if (kind === 'red') {
+          ctx.fillStyle = 'rgba(40,14,8,.5)';
+          for (let y = 6; y < h; y += 15) for (let k = 0; k < 3; k++) ctx.fillRect(x0 + ww * (.1 + k * .28), y, ww * .22, 8);
+        }
+        if (kind === 'block') {
+          ctx.fillStyle = 'rgba(16,26,33,.55)';
+          for (let y = 8; y < h; y += 34) ctx.fillRect(x0 + ww * .22, y, ww * .56, 20);
+        }
+        if (kind === 'foam') {                                          // block, foam in the middle, block (about 25 cm)
+          ctx.fillStyle = '#f4f7f9'; ctx.fillRect(x0 + ww * .38, 0, ww * .24, h);
+          ctx.fillStyle = 'rgba(16,26,33,.55)';
+          for (let y = 8; y < h; y += 34) { ctx.fillRect(x0 + ww * .1, y, ww * .18, 20); ctx.fillRect(x0 + ww * .72, y, ww * .18, 20); }
+        }
+      }
+      ctx.font = '600 13px "Readex Pro", Tahoma, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(221,228,232,.8)';
+      ctx.fillText('برّا', w * .82, 22); ctx.fillText('جوّا', w * .18, 22);
+    }
+    // the still part of each canvas (street wash, wall, labels) is drawn once per change, not once per frame
+    function paintLayer(f, c, kind) {
+      const bw = Math.round(f.w * f.dpr), bh = Math.round(f.h * f.dpr), key = `${kind}|${state.tout}|${bw}x${bh}`;
+      if (c._key === key) return;
+      c._key = key;
+      if (c.width !== bw || c.height !== bh) { c.width = bw; c.height = bh; }
+      const ctx = c.getContext('2d');
+      ctx.setTransform(f.dpr, 0, 0, f.dpr, 0, 0);
+      ctx.clearRect(0, 0, f.w, f.h);
+      const a = .18 + (state.tout - 38) / 12 * .27;                   // a hotter street, a stronger wash
+      const g = ctx.createLinearGradient(f.w, 0, f.w * .56, 0);
+      g.addColorStop(0, `rgba(232,72,15,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(232,72,15,0)');
+      ctx.fillStyle = g; ctx.fillRect(f.w * .56, 0, f.w * .44, f.h);
+      drawWall(ctx, f.w, f.h, kind);
+    }
+    const kindOf = f => f.kind === 'icf' ? 'icf' : state.wall;
+    const passOf = f => Math.min(1, f.flux / FLUX_MAX);
+    function simulate(f, dt) {
+      const { w, h } = f, x0 = w * .44, x1 = w * .56, pass = passOf(f);
+      f.warm += (.22 * pass - f.warm) * (1 - Math.exp(-dt / .4));    // the room warms with what gets through
+      f.acc += dt * 26;
+      while (f.acc > 1) {
+        f.acc--;
+        const d = f.dots.find(o => !o.on);
+        if (d) Object.assign(d, { on: true, x: w + 4, y: 10 + Math.random() * (h - 20), v: 70 + Math.random() * 50, through: Math.random() < pass, life: 1 });
+      }
+      for (const d of f.dots) {
+        if (!d.on) continue;
+        d.x -= d.v * dt;
+        if (!d.through && d.x < x1 + 3) { d.x = x1 + 3; d.life -= dt * 2.4; }
+        if (d.through && d.x < x0) d.life -= dt * .5;
+        if (d.life <= 0 || d.x < -6) d.on = false;
+      }
+    }
+    function draw(f, now) {
+      const c = f.el, ctx = c.getContext('2d'), { w, h } = f, x0 = w * .44;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = `rgba(255,176,101,${f.warm.toFixed(3)})`;
+      ctx.fillRect(0, 0, Math.round(x0 * f.dpr), c.height);
+      const k = Math.min(1, (now - f.swapAt) / SWAP);                 // the old wall gives way to the new one
+      if (k < 1) { ctx.drawImage(f.prevLayer, 0, 0); ctx.globalAlpha = k; }
+      ctx.drawImage(f.layer, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.setTransform(f.dpr, 0, 0, f.dpr, 0, 0);
+      if (RM.matches) {                                               // still: lines whose count follows the flux
+        ctx.strokeStyle = '#ff8a2e'; ctx.lineWidth = 3;
+        const n = Math.round(1 + passOf(f) * 7);
+        for (let i = 0; i < n; i++) { const y = (i + .5) * h / n; ctx.beginPath(); ctx.moveTo(w * .95, y); ctx.lineTo(w * .05, y); ctx.stroke(); }
+        return k < 1;
+      }
+      for (const d of f.dots) {
+        if (!d.on) continue;
+        ctx.globalAlpha = Math.max(0, d.life);
+        ctx.fillStyle = d.x < x0 ? '#ffb065' : '#ff7a24';
+        ctx.beginPath(); ctx.arc(d.x, d.y, 3.2, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      return k < 1;
+    }
+    const canRun = () => !RM.matches && F.some(f => f.vis) && document.visibilityState === 'visible' && !igDialog.open;
+    function loop(now) {
+      raf = 0;
+      if (!canRun()) return;
+      if (now - last < 15) { raf = requestAnimationFrame(loop); return; }
+      const dt = Math.min((now - last) / 1000, .05);
+      last = now;
+      for (const f of F) if (f.vis && f.w) { simulate(f, dt); draw(f, now); }
+      raf = requestAnimationFrame(loop);
+    }
+    const kick = () => { if (!RM.matches && !raf && canRun()) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    // still frames (reduced motion, or a change while the loop sleeps)
+    const still = () => { const now = performance.now(); for (const f of F) if (f.w) { if (RM.matches) f.warm = .22 * passOf(f); draw(f, RM.matches ? now + SWAP : now); } };
+    for (const f of F) {
+      new ResizeObserver(([e]) => {
+        const r = e.contentRect, dpr = Math.min(devicePixelRatio || 1, 2);
+        if (!r.width || !r.height) return;
+        f.w = r.width; f.h = r.height; f.dpr = dpr;
+        const bw = Math.round(f.w * dpr), bh = Math.round(f.h * dpr);
+        if (f.el.width !== bw || f.el.height !== bh) { f.el.width = bw; f.el.height = bh; }
+        paintLayer(f, f.layer, kindOf(f));
+        if (RM.matches || !raf) still();
+      }).observe(f.el);
+      new IntersectionObserver(es => {
+        const e = es[es.length - 1];                                   // the newest entry is the truth
+        f.vis = e.intersectionRatio >= .2;
+        // the first look already shows heat crossing: 2.4 s are run ahead before the first paint
+        if (e.isIntersecting && !f.warmed && f.w && !RM.matches) { f.warmed = true; for (let t = 0; t < 2.4; t += 1 / 30) simulate(f, 1 / 30); draw(f, performance.now()); }
+        if (f.vis) kick();
+      }, { threshold: [0, .2] }).observe(f.el);
+    }
+    document.addEventListener('visibilitychange', kick);
+    // switching to reduced motion stops the loop and leaves still lines; switching back starts it again
+    RM.addEventListener?.('change', () => { if (RM.matches) { if (raf) cancelAnimationFrame(raf); raf = 0; still(); } else kick(); });
+    return {
+      kick,
+      restyle() { for (const f of F) if (f.w) paintLayer(f, f.layer, kindOf(f)); if (RM.matches || !raf) still(); },
+      swapWall(from) {
+        const f = flows.other;
+        if (!f.w) return;
+        paintLayer(f, f.prevLayer, from);
+        f.swapAt = RM.matches ? -1e9 : performance.now();
+      },
+    };
+  })();
+
+  // ---------- inputs, and the light that crosses the result when the hand stops ----------
+  const pass = { n: 0, last: -1e9, pressed: false, timer: 0 };
+  // one calculator since 2026-12-16 (the small one in the hero gave way to the summer / winter boxes)
+  const sends = [
+    { form: $('#fullCalc'), line: $('.verdict-txt > p:first-child'), btn: $('.verdict .wa-link'), vis: 0 },
+  ];
+  try {
+    const io = new IntersectionObserver(es => es.forEach(e => { const s = sends.find(x => x.btn === e.target); if (s) s.vis = e.intersectionRatio; }), { threshold: [0, .6, 1] });
+    sends.forEach(s => io.observe(s.btn));
+  } catch {}
+  addEventListener('pointerdown', e => { if (e.target.matches && e.target.matches('input[type=range]')) pass.pressed = true; }, true);
+  addEventListener('pointerup', () => { pass.pressed = false; }, true);
+  addEventListener('pointercancel', () => { pass.pressed = false; }, true);
+  const sweep = (el, delay) => {
+    const s = document.createElement('span'), i = document.createElement('i');
+    s.className = 'pass'; s.setAttribute('aria-hidden', 'true'); s.append(i); el.append(s);
+    const a = i.animate([{ transform: 'translateX(120%)' }, { transform: 'translateX(-120%)' }], { duration: M.pass, delay, easing: M.rake, fill: 'none' });
+    a.onfinish = a.oncancel = () => s.remove();
+  };
+  const passes = idx => {
+    clearTimeout(pass.timer);
+    if (!motion) return;
+    pass.timer = setTimeout(() => {
+      const s = sends[idx];
+      if (!motion || pass.pressed || s.vis < .6 || pass.n >= 3 || performance.now() - pass.last < 10000) return;
+      play('pass', M.pass + 450, () => { pass.n++; pass.last = performance.now(); sweep(s.line, 0); sweep(s.btn, 450); }, { drop: true });
+    }, 700);
+  };
+  ranges.forEach(el => el.addEventListener('input', () => { state[el.dataset.bind] = +el.value; schedule(); passes(0); }));
+  $$('input[name="floors"]').forEach(el => el.addEventListener('change', () => { state.floors = +el.value; schedule(); passes(0); }));
+  $$('input[name="wall"], select[data-wall]').forEach(el => el.addEventListener('change', () => { state.wall = el.value; schedule(); passes(0); }));
+  $$('input[name="wallv"]').forEach(el => el.addEventListener('change', () => { state.wall = el.value; schedule(); }));
+  // the ampere price is typed in Arabic or Latin digits, with or without separators
+  const priceIn = $('#ampPrice');
+  priceIn.addEventListener('input', () => {
+    const digits = priceIn.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g, '');
+    ampPrice = Math.min(+digits || 0, 1e6);
+    schedule(); passes(0);
+  });
+  render();
+
+  // ---------- summer / winter in the hero: outside → inside, and the amperes the ICF house saves to hold it ----------
+  // temperatures from the Iraqi Thermal Insulation Code since 2026-12-16 (owner's word): Mosul's design temperatures, summer 46° and winter 0.5°
+  // (table 2-2/1), and a home's indoor design temperatures, summer 24° and winter 21° (table 2-5/1). Before: the owner's 50° / −3° with 23° inside.
+  // Same model as the calculator and the code's own q = U (ti − te): walls only, one floor of 150 m², a split at COP 3 on 220 V.
+  try {
+    const box = $('#season'), hero = $('#home');
+    const SEASON = {
+      sum: { outl: 'برّا بالشارع، الظهر', out: 46, home: 24, q: 'كم أمبير يسحب السبلت بالتبريد، حسب نوع الجدار؟' },
+      win: { outl: 'برّا، ليلة باردة بكانون', out: .5, home: 21, q: 'كم أمبير يسحب السبلت بالتدفئة، حسب نوع الجدار؟' },
+    };
+    const AREA = 150;
+    const wallArea = 4 * Math.sqrt(AREA) * STOREY * (1 - OPEN);
+    // each wall's amperes to one decimal, like the calculator; the saving is the difference of the figures as shown
+    const ampsOf = (s, kind) => r1(Math.abs(s.out - s.home) * wallArea * WALL_U[kind] / COP / VOLT);
+    const saved = s => ampsOf(s, 'block') - ampsOf(s, 'icf');
+    const deg = v => (v < 0 ? '−' : '') + nf(Math.abs(v)) + '°';
+    const show = k => {
+      const s = SEASON[k];
+      box.classList.toggle('win', k === 'win');
+      $$('.sw button', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.s === k));
+      $('[data-season=outl]', box).textContent = s.outl;
+      $('[data-season=q]', box).textContent = s.q;
+      const top = Math.max(...$$('.vs li', box).map(li => ampsOf(s, li.dataset.w)));
+      $$('.vs li', box).forEach(li => {
+        const a = ampsOf(s, li.dataset.w);
+        $('b', li).textContent = nf(a);
+        $('i', li).style.setProperty('--w', (a / top * 100).toFixed(1) + '%');
+      });
+      $('[data-season=out]', box).textContent = deg(s.out);
+      $('[data-season=in]', box).textContent = deg(s.home);
+      $('[data-season=note]', box).innerHTML = `حتى تخلّي بيتك <span class="ltr">${deg(s.home)}</span> بالسبلت، بيت الـ&nbsp;<span class="en">ICF</span> يسحب تقريباً <b>${nf(Math.round(saved(s)), 0)}</b> أمبير أقل من بيت البلوك (طابق ${nf(AREA, 0)}&nbsp;م²).`;
+      // the reading in the lintel follows the season while the street is in view
+      hero.dataset.t = s.out;
+      document.dispatchEvent(new Event('toggle'));
+    };
+    $$('.sw button', box).forEach(b => b.addEventListener('click', () => show(b.dataset.s)));
+    show('sum');
+  } catch {}
+
+// ---------- the six screens: a tab, or any link to a section, opens the screen that holds it ----------
+  const router = (() => {
+    const views = $$('main > .view'), tabs = $$('#tabs a');
+    const viewOf = el => el && (el.classList.contains('view') ? el : el.closest('.view'));
+    const idOf = h => { try { return decodeURIComponent((h || '').replace(/^#/, '')); } catch { return ''; } };
+    // jumps between screens are instant even though the page scrolls smoothly for links inside a screen
+    const now = fn => { root.style.scrollBehavior = 'auto'; fn(); root.style.scrollBehavior = ''; };
+    const place = new Map();                                          // each screen keeps its own scroll position
+    let current = views.find(v => !v.hidden) || views[0];
+    const open = v => {
+      if (v === current) return false;
+      place.set(current, scrollY);
+      $$('video', current).forEach(x => x.pause());
+      current.hidden = true;
+      v.hidden = false;
+      current = v;
+      tabs.forEach(t => {
+        const on = t.dataset.view === v.dataset.view;
+        t.classList.toggle('on', on);
+        if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+      });
+      // the moments of a screen that was closed until now get their first look
+      const jobs = v._arm; v._arm = null;
+      if (jobs && motion) jobs.forEach(j => { try { j(); } catch { killMotion(); } });
+      document.dispatchEvent(new Event('viewchange'));
+      return true;
+    };
+    const go = (id, restore = false) => {
+      const el = id ? document.getElementById(id) : null, v = viewOf(el) || views[0];
+      const changed = open(v), top = !el || el === v || el === $('section', v);
+      if (top) now(() => scrollTo(0, restore && changed ? (place.get(v) || 0) : 0));
+      else if (changed || RM.matches) now(() => el.scrollIntoView({ block: 'start' }));
+      else el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const id = idOf(a.getAttribute('href')), el = id && document.getElementById(id);
+      if (!el || !viewOf(el)) return;
+      e.preventDefault();
+      const tab = !!a.closest('#tabs');
+      // the open screen's own tab goes back to its top, as tab bars do
+      if (tab && viewOf(el) === current) { if (RM.matches) now(() => scrollTo(0, 0)); else scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (location.hash !== '#' + id) history[tab ? 'replaceState' : 'pushState'](null, '', '#' + id);
+      go(id, tab);
+    });
+    let pending = 0;
+    const follow = () => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; go(idOf(location.hash)); }); };
+    addEventListener('popstate', follow);
+    addEventListener('hashchange', follow);
+    return { start() { if (location.hash) go(idOf(location.hash)); } };
+  })();
+
+  // ---------- the niche: chips work at once from their own captions; the live block arrives after the page ----------
+  const stage = $('#stage'), chips = $$('.modes button'), modesEl = $('.modes'), cap = $('#modeCap');
+  let api3d = null, pendingMode = null, capTimer = 0;
+  const swapCaption = text => {
+    clearTimeout(capTimer);
+    if (cap.textContent === text) { cap.classList.remove('out'); return; }
+    if (!motion) { cap.textContent = text; cap.classList.remove('out'); return; }
+    cap.classList.add('out');
+    capTimer = setTimeout(() => { cap.textContent = text; cap.classList.remove('out'); }, M.uiOut);
+  };
+  const setChip = md => {
+    chips.forEach(b => { const on = b.dataset.mode === md; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    swapCaption((chips.find(b => b.dataset.mode === md) || chips[0]).dataset.cap);
+    if (api3d) api3d.setMode(md); else pendingMode = md;
+  };
+
+  // the block builds itself once, if nobody has touched it: the panels part on their foam bridges, the rebar lands,
+  // the core is poured. Then the chips are the visitor's.
+  const tour = (() => {
+    const STEPS = [['bridges', 3800], ['rebar', 4200], ['pour', 0]];
+    let phase = 'idle', i = -1, timer = 0, left = 0, since = 0, seen = false, touched = false;
+    const ok = () => motion && seen && !touched && document.visibilityState === 'visible' && !igDialog.open;
+    const step = k => {
+      i = k;
+      const [md, dwell] = STEPS[k];
+      modesEl.style.setProperty('--dwell', dwell + 'ms');
+      try { performance.mark('motion:tour:' + md); } catch {}
+      setChip(md);
+      if (dwell) { left = dwell; since = performance.now(); timer = setTimeout(() => step(k + 1), dwell); }
+      else api3d.when('pour', .95).then(() => { if (phase === 'running') { phase = 'done'; modesEl.classList.remove('touring', 'held'); api3d.spin(.8, 1500); } });
+    };
+    const pause = () => {
+      if (phase !== 'running' || modesEl.classList.contains('held')) return;
+      modesEl.classList.add('held');
+      if (seq.group === 'tour') seq.until = 0;                        // a paused tour does not hold up anything else
+      if (timer) { clearTimeout(timer); timer = 0; left -= performance.now() - since; }
+    };
+    const resume = () => {
+      if (phase !== 'running' || !modesEl.classList.contains('held') || !ok()) return;
+      modesEl.classList.remove('held');
+      if (STEPS[i][1]) { since = performance.now(); timer = setTimeout(() => step(i + 1), Math.max(0, left)); }
+    };
+    const start = () => {
+      if (phase !== 'waiting' || !ok() || !api3d) return;
+      phase = 'running';
+      modesEl.classList.add('touring');
+      play('tour', 11000, () => {});
+      api3d.spin(0, 600);                                             // one thing moves at a time
+      step(0);
+    };
+    const stop = () => {
+      if (phase === 'running' || phase === 'waiting') {
+        clearTimeout(timer); timer = 0;
+        modesEl.classList.remove('touring', 'held');
+        if (phase === 'running' && api3d) api3d.spin(.8, 1500);
+        seq.until = 0;
+      }
+      touched = true; phase = 'stopped';
+    };
+    const check = () => { if (phase === 'waiting') start(); else if (ok()) resume(); else pause(); };
+    try {
+      new IntersectionObserver(es => { seen = es[es.length - 1].intersectionRatio >= .6; check(); }, { threshold: [0, .6] }).observe(stage);
+    } catch {}
+    document.addEventListener('visibilitychange', check);
+    // any hand on the block or the chips ends the tour for good
+    stage.addEventListener('pointerdown', stop);
+    chips.forEach(b => { b.addEventListener('click', stop, true); b.addEventListener('keydown', stop); });
+    return {
+      stop, check,
+      afterReady() { if (phase === 'idle' && !touched && motion) { phase = 'arming'; setTimeout(() => { if (phase === 'arming') { phase = 'waiting'; check(); } }, 1800); } },
+    };
+  })();
+  chips.forEach(b => b.addEventListener('click', () => setChip(b.dataset.mode)));
+
+  // boot three.js after the page has loaded and gone quiet, or at once when someone reaches for the block.
+  // On data saver or 2G it waits for a tap.
+  let booted = false;
+  const boot = () => {
+    if (booted) return;
+    booted = true;
+    const s = document.createElement('script');
+    s.src = 'assets/icf-block-3d.js';
+    s.onload = () => {
+      window.ICFBlock3D.mount(stage, { zoom: false })
+        .then(api => {
+          api3d = api;
+          if (pendingMode) api.setMode(pendingMode);
+          if (igDialog.open) api.hold(true);
+          api.ready.then(() => tour.afterReady());
+        })
+        .catch(() => {});                                             // the poster stays, and the chips keep working
+    };
+    document.body.append(s);
+  };
+  const conn = navigator.connection || {};
+  const thrifty = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  const whenQuiet = () => (window.requestIdleCallback ? requestIdleCallback(boot, { timeout: 2500 }) : setTimeout(boot, 1200));
+  if (!thrifty) { if (document.readyState === 'complete') whenQuiet(); else addEventListener('load', whenQuiet, { once: true }); }
+  // on data saver or 2G only a real tap boots it (a click never fires for a scroll that starts on the block)
+  [thrifty ? 'click' : 'pointerdown', 'focusin'].forEach(t => $('#block').addEventListener(t, boot, { once: true, passive: true }));
+
+  // ---------- reels ----------
+  try {
+    const INSTAGRAM = { 'site-tour': '' };                            // fill this in once the site tour is on Instagram
+    $$('.reel').forEach(r => {
+      const v = $('video', r), b = $('.play', r), ig = $('.ig', r);
+      v.controls = false;                                             // the native bar returns once it plays
+      const others = () => $$('.reel video').forEach(o => { if (o !== v) o.pause(); });
+      b.addEventListener('click', () => { others(); r.classList.add('playing'); v.controls = true; v.play(); });
+      v.addEventListener('play', () => { r.classList.add('playing'); v.controls = true; others(); });
+      v.addEventListener('ended', () => { r.classList.remove('playing'); v.controls = false; v.load(); });
+      const url = INSTAGRAM[ig.dataset.ig];
+      if (url) { ig.href = url; ig.hidden = false; }
+    });
+  } catch {
+    $$('.reel .play').forEach(b => { b.hidden = true; });
+    $$('.reel video').forEach(v => { v.controls = true; });
+  }
+
+  // ---------- the engineer's explainer reels: nothing loads from Instagram until the visitor taps one ----------
+  try {
+    const igFrame = $('.ig-frame', igDialog), igTitle = $('#igTitle'), igOut = $('.ig-out', igDialog);
+    let igOpener = null, igOpenedAt = 0, igDownOnBackdrop = false;
+    // only the cards whose Instagram cover suits the page open here; the rest are plain links to Instagram
+    $$('button.ex-open[data-ig-code]').forEach(btn => btn.addEventListener('click', () => {
+      const url = `https://www.instagram.com/reel/${btn.dataset.igCode}/`;
+      if (typeof igDialog.showModal !== 'function') { window.open(url, '_blank', 'noopener'); return; }
+      $$('.reel video').forEach(v => v.pause());
+      igTitle.textContent = $('.ex-title', btn).textContent;
+      igOut.href = url;
+      const f = document.createElement('iframe');
+      f.src = url + 'embed/';
+      f.title = 'فيديو من إنستغرام: ' + igTitle.textContent;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; clipboard-write; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      igFrame.replaceChildren(f);
+      igOpener = btn;
+      igDialog.showModal();
+      igOpenedAt = performance.now();
+      api3d?.hold(true); tour.check();                                // nothing else runs behind the dialog
+    }));
+    // desktop arrows: "next" moves toward the row's end, which in RTL is leftward
+    const exRow = $('.ex-row');
+    $$('.ex-nav button').forEach(b => b.addEventListener('click', () => {
+      const step = exRow.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(exRow).columnGap || 0);
+      exRow.scrollBy({ left: -b.dataset.dir * step * 2, behavior: RM.matches ? 'auto' : 'smooth' });
+    }));
+    // the fade at the row's end says "more this way"; it lifts once the last card is in view
+    const exEnd = () => exRow.classList.toggle('at-end', Math.abs(exRow.scrollLeft) >= exRow.scrollWidth - exRow.clientWidth - 2);
+    exRow.addEventListener('scroll', exEnd, { passive: true }); addEventListener('resize', exEnd); requestAnimationFrame(exEnd);
+    // a card reached with the keyboard comes fully into the row, never half under its edge
+    exRow.addEventListener('focusin', e => { const li = e.target.closest('.ex'); if (li) li.scrollIntoView({ inline: 'center', block: 'nearest', behavior: RM.matches ? 'auto' : 'smooth' }); });
+    $('.ig-close', igDialog).addEventListener('click', () => igDialog.close());
+    // a backdrop click closes only when it is a fresh single press that started on the backdrop,
+    // so the second click of a double-click on a card can't shut the dialog it just opened
+    igDialog.addEventListener('pointerdown', e => { igDownOnBackdrop = e.target === igDialog; });
+    igDialog.addEventListener('click', e => {
+      if (e.target === igDialog && igDownOnBackdrop && e.detail < 2 && performance.now() - igOpenedAt > 400) igDialog.close();
+    });
+    // closing drops the iframe, so the reel stops and Instagram unloads
+    igDialog.addEventListener('close', () => { igFrame.replaceChildren(); igOpener?.focus(); api3d?.hold(false); heatFlow.kick(); tour.check(); });
+    // the embed reports its own height with the same message Instagram's embed script listens for
+    addEventListener('message', e => {
+      if (e.origin !== 'https://www.instagram.com') return;
+      let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+      const f = $('iframe', igFrame);
+      if (f && d && d.type === 'MEASURE' && d.details && d.details.height > 200) f.style.height = Math.ceil(d.details.height) + 'px';
+    });
+  } catch {}
+
+  $('#year').textContent = new Date().getFullYear();
+
+// ---------- the quote request: the form only writes a WhatsApp message; the visitor sends it, nothing is kept ----------
+  try {
+    const form = $('#quoteForm'), err = $('#qErr'), land = $('#qLand');
+    const latin = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    const say = msg => { err.textContent = msg; err.hidden = !msg; land.setAttribute('aria-invalid', msg ? 'true' : 'false'); };
+    land.addEventListener('input', () => { if (!err.hidden) say(''); });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(form), text = k => String(f.get(k) || '').trim();
+      const area = Math.round(+latin(text('land')).replace(/[٬,\s]/g, '').replace('٫', '.').replace(/[^\d.]/g, ''));
+      if (!area || area < 20 || area > 100000) { say('اكتب مساحة الأرض بالأرقام، بالمتر المربع.'); land.focus(); return; }
+      const floors = +f.get('qfloors') || 1;
+      const lines = ['السلام عليكم، أريد عرض سعر لبناء بيت بنظام ICF.'];
+      if (text('name')) lines.push('الاسم: ' + text('name'));
+      lines.push(`مساحة الأرض: ${nf(area, 0)} م²`);
+      lines.push('عدد الطوابق: ' + (floors === 1 ? 'طابق واحد' : floors === 2 ? 'طابقين' : nf(floors, 0) + ' طوابق'));
+      if (text('place')) lines.push('مكان الأرض: ' + text('place'));
+      if (text('note')) lines.push('ملاحظات: ' + text('note'));
+      const a = document.createElement('a');
+      a.href = `https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`;
+      a.target = '_blank'; a.rel = 'noopener';
+      document.body.append(a); a.click(); a.remove();
+    });
+  } catch {}
+
+  const APP_VERSION = '1.0', UPDATE_FEED = '';
+// ---------- updates: inside the iPhone/Android app only, a note asks to update once the store holds a newer version ----------
+  // It reads update.json on the website. That file is edited by hand only when the new version is LIVE in the store,
+  // so nobody is sent to a store with nothing new in it. The website is always the newest itself, so it never asks.
+  // latest: a newer version exists → the note, with «بعدين». required: anything older must update → no «بعدين».
+  // Test on the website: ?update-test=ios (or android), ?update-test=ios-required
+  try {
+    const cap = window.Capacitor, platform = cap && cap.getPlatform ? cap.getPlatform() : 'web';
+    const test = /^(ios|android)(-required)?$/.exec(new URLSearchParams(location.search).get('update-test') || '');
+    const os = test ? test[1] : (platform === 'ios' || platform === 'android' ? platform : '');
+    const feed = test ? 'update.json' : UPDATE_FEED;
+    if (os && feed) {
+      const mine = test ? '0' : APP_VERSION;
+      const cmp = (a, b) => {                                   // 1.0.10 is newer than 1.0.9; 1.0 equals 1.0.0
+        const x = String(a).split('.').map(n => +n || 0), y = String(b).split('.').map(n => +n || 0);
+        for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return Math.sign(d); }
+        return 0;
+      };
+      let dlg = null, lastCheck = 0;
+      const show = (must, url, note) => {
+        if (!dlg) {
+          dlg = document.createElement('dialog');
+          dlg.className = 'ig-dialog upd';
+          dlg.setAttribute('aria-labelledby', 'updT');
+          dlg.innerHTML = `<div class="upd-in">
+  <svg class="upd-mark" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 6v24m-10-10 10 10 10-10M10 40h28"/></svg>
+  <h2 id="updT">يرجى تحديث التطبيق</h2>
+  <p class="upd-why"></p>
+  <p class="upd-note" hidden></p>
+  <div class="upd-btns"><a class="btn btn-marble" target="_blank" rel="noopener">حدّث هسه</a><button class="btn btn-ghost" type="button">بعدين</button></div>
+</div>`;
+          dlg.querySelector('button').addEventListener('click', () => dlg.close());
+          // a version that must update can't be waved away with Esc or the back button
+          dlg.addEventListener('cancel', e => { if (dlg.dataset.must) e.preventDefault(); });
+          document.body.append(dlg);
+        }
+        dlg.dataset.must = must ? '1' : '';
+        dlg.querySelector('.upd-why').textContent = must
+          ? 'هاي النسخة صارت قديمة، ولازم تحدّثها حتى تكمل.'
+          : 'نزلت نسخة جديدة من التطبيق بيها آخر الأرقام والمعلومات.';
+        const n = dlg.querySelector('.upd-note');
+        n.textContent = note || ''; n.hidden = !note;
+        dlg.querySelector('a').href = url;
+        dlg.querySelector('button').hidden = must;
+        if (!dlg.open) dlg.showModal();
+      };
+      const check = async () => {
+        lastCheck = Date.now();
+        const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
+        try {
+          const r = await fetch(feed + (feed.includes('?') ? '&' : '?') + 't=' + lastCheck, { cache: 'no-store', signal: ac.signal });
+          if (!r.ok) return;
+          const j = await r.json(), p = j && j[os];
+          if (!p || !/^https:\/\//.test(p.url || '')) return;    // no store link yet for this phone: say nothing
+          const must = !!p.required && cmp(mine, p.required) < 0 && (!test || !!test[2]);
+          if (must || (p.latest && cmp(mine, p.latest) < 0)) show(must, p.url, typeof j.note === 'string' ? j.note.trim() : '');
+        } catch {} finally { clearTimeout(t); }                   // offline or the site is down: the app just opens
+      };
+      check();
+      // phones keep apps in the background for days: coming back after an hour away counts as opening it again
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && Date.now() - lastCheck > 36e5 && !(dlg && dlg.open)) check();
+      });
+    }
+  } catch {}
+
+// ---------- notifications (iPhone/Android app only): one short question first, then Firebase delivers «نزل تحديث جديد» ----------
+  // The phone's own permission prompt can be shown once only, so the app asks in its own words first and calls it
+  // only after a yes. Nothing is made before that yes: Firebase auto-init is off on both phones (Info.plist, manifest).
+  // Every phone that says yes joins the topic "all"; a notification is sent from the Firebase console to that topic.
+  // A notification may carry data: view = a screen to open (home, calc, compare, why, standards, us).
+  // Test the question on the website: ?push-test
+  try {
+    const cap = window.Capacitor, platform = cap && cap.getPlatform ? cap.getPlatform() : 'web';
+    const test = /[?&]push-test(&|=|$)/.test(location.search);
+    const native = (platform === 'ios' || platform === 'android') && typeof cap.registerPlugin === 'function';
+    if (native || test) {
+      const FM = native ? cap.registerPlugin('FirebaseMessaging') : {
+        checkPermissions: async () => ({ receive: 'prompt' }), requestPermissions: async () => ({ receive: 'granted' }),
+        getToken: async () => ({}), subscribeToTopic: async () => {}, createChannel: async () => {}, addListener: async () => ({ remove() {} }),
+      };
+      const LATER = 'icf-push-later', DAYS = 30;
+      const join = async () => {
+        if (platform === 'android') await FM.createChannel({ id: 'updates', name: 'التحديثات', description: 'من ينزل تحديث جديد للتطبيق', importance: 4 }).catch(() => {});
+        await FM.getToken();                                    // the first address is made here, after the yes
+        await FM.subscribeToTopic({ topic: 'all' });
+      };
+      const ask = () => {
+        const dlg = document.createElement('dialog');
+        dlg.className = 'ig-dialog upd';
+        dlg.setAttribute('aria-labelledby', 'pushT');
+        dlg.innerHTML = `<div class="upd-in">
+  <svg class="upd-mark" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 7c-7 0-12 5-12 12v8l-4 6h32l-4-6v-8c0-7-5-12-12-12zM19 38a5 5 0 0 0 10 0"/></svg>
+  <h2 id="pushT">نخبرك من ينزل شي جديد؟</h2>
+  <p class="upd-why">ندزّلك إشعار من ينزل تحديث جديد للتطبيق.</p>
+  <div class="upd-btns"><button class="btn btn-marble" type="button">إي، خبّرني</button><button class="btn btn-ghost" type="button">مو هسه</button></div>
+</div>`;
+        const [yes, no] = dlg.querySelectorAll('button');
+        const shut = () => { dlg.close(); setTimeout(() => dlg.remove(), 400); };   // after the fade-out
+        yes.addEventListener('click', async () => {
+          shut();
+          try { if ((await FM.requestPermissions()).receive === 'granted') await join(); } catch {}
+        });
+        no.addEventListener('click', shut);
+        dlg.addEventListener('close', () => setTimeout(() => dlg.remove(), 400));   // Esc or the back button
+        // asked once = not again for a month, whatever the answer. A yes is remembered by the phone itself
+        // (granted → never asked again; refused in the phone's own prompt → denied → never asked again).
+        try { localStorage.setItem(LATER, String(Date.now())); } catch {}
+        document.body.append(dlg);
+        dlg.showModal();
+      };
+      FM.addListener('notificationActionPerformed', e => {
+        const view = String((e && e.notification && e.notification.data && e.notification.data.view) || '');
+        if (/^(home|calc|compare|why|standards|us)$/.test(view)) location.hash = view === 'compare' ? '#wall' : view === 'why' ? '#strength' : '#' + view;
+      }).catch(() => {});
+      // a moment after opening, and never over the update note
+      setTimeout(async () => {
+        try {
+          const state = (await FM.checkPermissions()).receive;
+          if (state === 'granted') { await join(); return; }       // already said yes: keep the phone in "all"
+          if (state === 'denied') return;                          // said no in the phone's settings: never nag
+          let later = 0; try { later = +localStorage.getItem(LATER) || 0; } catch {}
+          if (!test && Date.now() - later < DAYS * 864e5) return;
+          if (document.querySelector('dialog[open]')) return;      // the update note (or a reel) is open: next time
+          ask();
+        } catch {}
+      }, test ? 600 : 4000);
+    }
+  } catch {}
+
+  router.start();
+})();
+</script>
+</body>
+</html>

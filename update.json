@@ -1,0 +1,6 @@
+{
+  "_how": "Edit ONLY after the new version is live in the store. latest = the newest version in the store (older apps see the note with «بعدين»). required = the oldest version still allowed (older apps must update, no «بعدين»). url empty = no note on that phone. note = optional line under the message, in Arabic.",
+  "ios": { "latest": "1.0", "required": "1.0", "url": "https://apps.apple.com/app/id6847545705" },
+  "android": { "latest": "1.0", "required": "1.0", "url": "" },
+  "note": ""
+}
