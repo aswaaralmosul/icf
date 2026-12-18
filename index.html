@@ -387,6 +387,7 @@
   .facts dd a{color:inherit;text-decoration:none}
   .facts dd a:hover{text-decoration:underline}
   .us .btn{margin-top:clamp(28px,3vw,40px)}
+  .us .map-btn{margin-inline-start:12px}
   /* the page's references close it, in the footer, with the honesty line in plain sight */
   .refs{width:100%;padding-top:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
   .standards .refs{margin-top:clamp(28px,4vh,44px)}
@@ -713,6 +714,7 @@
     .reel,.site{scroll-snap-align:start}
     .facts{grid-template-columns:1fr}
     .us .btn{width:100%}
+    .us .map-btn{margin-inline-start:0;margin-top:12px}
     .meaning{grid-template-columns:1fr}
     .tablet{grid-template-columns:1fr;text-align:center}
     .tablet p{margin-inline:auto}
@@ -1532,6 +1534,10 @@
       <svg aria-hidden="true"><use href="#i-wa"/></svg>
       اطلب عرض سعر لبيتك
     </a>
+    <a class="btn btn-ghost map-btn" href="https://maps.app.goo.gl/fCnT1qN1jk6nRnZW8" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-pin"/></svg>
+      موقع الشركة على الخريطة
+    </a>
   </div>
 </section>
 
@@ -1610,7 +1616,7 @@
       <!-- «موقع الشركة الرئيسي»: put the link back here once the company site is online (in the publish folder it is href="../") -->
     </nav>
     <ul class="foot-contact">
-      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span>الموصل – دورة طاهر زيناوة – سايدين محطة أرض النور</span></li>
+      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><a href="https://maps.app.goo.gl/fCnT1qN1jk6nRnZW8" target="_blank" rel="noopener">الموصل – دورة طاهر زيناوة – سايدين محطة أرض النور</a></li>
       <li><svg aria-hidden="true"><use href="#i-phone"/></svg><span><a class="ltr" href="tel:+9647752222552">0775 222 2552</a> · <a class="ltr" href="tel:+9647852222552">0785 222 2552</a></span></li>
       <li><svg aria-hidden="true"><use href="#i-wa"/></svg><a href="https://wa.me/9647752222552" target="_blank" rel="noopener">دزّلنا واتساب</a></li>
       <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>من السبت للخميس، من ١٠ الصبح لـ٦ المسا. الجمعة عطلة</span></li>
